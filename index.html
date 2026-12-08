@@ -1,0 +1,2627 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAISON VALÉRIE — Haute Couture Atelier & Virtual Flagship</title>
+
+  <!-- Editorial & Modern Luxury Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Three.js (r128) & GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0B0908',
+            espresso: '#15110E',
+            velvet: '#1E1713',
+            champagne: '#D4AF37',
+            goldsoft: '#E6C875',
+            ivory: '#F5EFE6',
+            stonewarm: '#A69B8D',
+            bronze: '#6E5535'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-obsidian: #0B0908;
+      --bg-espresso: #15110E;
+      --accent-gold: #D4AF37;
+      --text-ivory: #F5EFE6;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-ivory);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Custom Luxury Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B0908;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #473824;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D4AF37;
+    }
+
+    /* Subtle Film Grain Texture Overlay */
+    .atelier-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 45;
+      opacity: 0.032;
+      background-image: radial-gradient(#F5EFE6 0.6px, transparent 0.6px);
+      background-size: 3px 3px;
+    }
+
+    /* 3D Perspective Architecture for Wardrobes */
+    .wardrobe-stage {
+      perspective: 1600px;
+      transform-style: preserve-3d;
+    }
+
+    .wardrobe-cabinet {
+      position: relative;
+      transform-style: preserve-3d;
+      background: linear-gradient(180deg, #1A1410 0%, #0E0B09 100%);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      box-shadow:
+        0 30px 70px -15px rgba(0, 0, 0, 0.9),
+        inset 0 0 60px rgba(212, 175, 55, 0.06);
+      transition: border-color 0.5s ease, box-shadow 0.5s ease;
+    }
+
+    .wardrobe-cabinet:hover {
+      border-color: rgba(212, 175, 55, 0.55);
+      box-shadow:
+        0 35px 80px -12px rgba(0, 0, 0, 0.95),
+        0 0 40px rgba(212, 175, 55, 0.08);
+    }
+
+    .wardrobe-interior {
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(230, 185, 92, 0.28) 0%, rgba(36, 26, 18, 0.92) 58%, #0E0B09 100%);
+      box-shadow: inset 0 18px 36px rgba(0, 0, 0, 0.85);
+    }
+
+    .wardrobe-door-left,
+    .wardrobe-door-right {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      backface-visibility: hidden;
+      transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1), filter 0.8s ease;
+      z-index: 20;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.03) 0%, transparent 45%, rgba(0,0,0,0.45) 100%),
+        repeating-linear-gradient(90deg, #19130F 0px, #19130F 14px, #130E0B 15px, #130E0B 17px);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+    }
+
+    .wardrobe-door-left {
+      left: 0;
+      transform-origin: left center;
+      border-right: 1px solid rgba(212, 175, 55, 0.45);
+    }
+
+    .wardrobe-door-right {
+      right: 0;
+      transform-origin: right center;
+      border-left: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    /* Fluted architectural inlay frame on wardrobe doors */
+    .door-inlay {
+      position: absolute;
+      inset: 16px;
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      pointer-events: none;
+    }
+    .door-inlay::after {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(212, 175, 55, 0.14);
+    }
+
+    .wardrobe-cabinet.is-open .wardrobe-door-left {
+      transform: rotateY(-122deg);
+      pointer-events: none;
+    }
+
+    .wardrobe-cabinet.is-open .wardrobe-door-right {
+      transform: rotateY(122deg);
+      pointer-events: none;
+    }
+
+    /* Garment Hanger Gentle Sway Physics */
+    @keyframes garmentSway {
+      0%, 100% { transform: rotate(0deg); }
+      30% { transform: rotate(1.3deg); }
+      70% { transform: rotate(-1.1deg); }
+    }
+
+    .hanger-item {
+      transform-origin: top center;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+    }
+
+    .wardrobe-cabinet.is-open .hanger-item:hover {
+      transform: translateY(-4px) scale(1.03);
+      z-index: 15;
+    }
+
+    .wardrobe-cabinet.is-open .hanger-item {
+      animation: garmentSway 6s ease-in-out infinite;
+    }
+    .wardrobe-cabinet.is-open .hanger-item:nth-child(2) {
+      animation-delay: -1.8s;
+    }
+    .wardrobe-cabinet.is-open .hanger-item:nth-child(3) {
+      animation-delay: -3.4s;
+    }
+
+    /* Changing Room Bevel Vanity Mirror */
+    .vanity-mirror-frame {
+      background: linear-gradient(145deg, #211913 0%, #100C0A 100%);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      box-shadow:
+        0 0 0 6px #120E0B,
+        0 0 0 7px rgba(212, 175, 55, 0.25),
+        0 30px 80px rgba(0, 0, 0, 0.9),
+        inset 0 0 55px rgba(245, 224, 178, 0.12);
+    }
+
+    .mirror-glass-sheen {
+      background: linear-gradient(
+        125deg,
+        rgba(255, 255, 255, 0.08) 0%,
+        rgba(255, 255, 255, 0.01) 35%,
+        rgba(212, 175, 55, 0.05) 65%,
+        rgba(255, 255, 255, 0.06) 100%
+      );
+    }
+
+    /* Vintage Phone Subtle Ring Shimmer */
+    @keyframes subtlePulseRing {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.35); }
+      50% { box-shadow: 0 0 0 14px rgba(212, 175, 55, 0); }
+    }
+    .phone-beacon {
+      animation: subtlePulseRing 2.8s infinite;
+    }
+
+    /* Reduced Motion Accessibility Override */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.15ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-ivory selection:bg-champagne selection:text-obsidian">
+  <!-- Subtle tactile grain -->
+  <div class="atelier-grain" aria-hidden="true"></div>
+
+  <!-- =====================================================================
+       MINIMALIST FLOATING ARCHITECTURAL NAVIGATION
+  ====================================================================== -->
+  <header id="main-navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-500 bg-obsidian/70 backdrop-blur-md border-b border-champagne/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- Brand Identity -->
+      <a href="#entrance-scene" class="flex items-center gap-3 group focus:outline-none">
+        <span class="w-8 h-8 border border-champagne/60 flex items-center justify-center font-serif text-champagne text-lg tracking-widest group-hover:bg-champagne group-hover:text-obsidian transition-colors" id="nav-monogram">MV</span>
+        <div class="flex flex-col">
+          <span class="font-serif text-base sm:text-xl tracking-[0.24em] uppercase text-ivory" id="nav-brand-name">MAISON VALÉRIE</span>
+          <span class="text-[9px] tracking-[0.32em] uppercase text-stonewarm hidden sm:block" id="nav-brand-sub">Haute Couture Atelier</span>
+        </div>
+      </a>
+
+      <!-- Desktop Guided Journey Links -->
+      <nav class="hidden lg:flex items-center gap-7 text-[11px] uppercase tracking-[0.22em] text-stonewarm">
+        <a href="#entrance-scene" class="hover:text-champagne transition-colors py-2">Entrance</a>
+        <a href="#showroom-scene" class="hover:text-champagne transition-colors py-2">The Wardrobes</a>
+        <a href="#changing-room-scene" class="hover:text-champagne transition-colors py-2">Changing Room</a>
+        <a href="#brand-story-scene" class="hover:text-champagne transition-colors py-2">The Maison</a>
+        <a href="#concierge-scene" class="hover:text-champagne transition-colors py-2">Concierge</a>
+      </nav>
+
+      <!-- Utility Controls: Sound, Changing Room, Wishlist, Mobile Menu -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Ambient Atelier Sound Toggle (Strict non-autoplay) -->
+        <button id="sound-toggle-btn" type="button" aria-label="Toggle Atelier Ambient Sound" title="Toggle Atelier Soundscape"
+          class="px-2.5 py-2 border border-champagne/25 hover:border-champagne/70 text-stonewarm hover:text-champagne text-[10px] uppercase tracking-[0.2em] flex items-center gap-1.5 transition-colors">
+          <svg id="sound-icon-off" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 9.75L19.5 12m0 0l2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25m-10.5-6l4.72-4.72a.75.75 0 011.28.531V19.94a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.506-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.395C2.806 8.757 3.63 8.25 4.51 8.25H6.75z" />
+          </svg>
+          <svg id="sound-icon-on" class="w-3.5 h-3.5 hidden text-champagne" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
+          </svg>
+          <span class="hidden md:inline" id="sound-label">Sound Off</span>
+        </button>
+
+        <!-- Changing Room Quick Jump -->
+        <a href="#changing-room-scene" class="px-2.5 py-2 border border-champagne/25 hover:border-champagne/70 text-ivory hover:text-champagne text-[10px] uppercase tracking-[0.18em] flex items-center gap-1.5 transition-colors" title="Open Changing Room">
+          <span class="hidden sm:inline">Suite</span>
+          <span class="text-champagne font-medium" id="nav-rack-count">0</span>
+        </a>
+
+        <!-- Wishlist Drawer Trigger -->
+        <button id="open-wishlist-btn" type="button" class="px-3 py-2 bg-champagne/10 border border-champagne/40 hover:bg-champagne hover:text-obsidian text-champagne text-[10px] uppercase tracking-[0.2em] flex items-center gap-1.5 transition-colors">
+          <span>Wishlist</span>
+          <span id="nav-wishlist-count" class="font-semibold">0</span>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Open Navigation Menu" class="lg:hidden p-2 border border-champagne/30 text-ivory hover:text-champagne">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-nav-drawer" class="hidden lg:hidden bg-espresso/98 border-b border-champagne/25 px-6 py-6 space-y-4">
+      <nav class="flex flex-col space-y-3 text-xs uppercase tracking-[0.25em] text-ivory">
+        <a href="#entrance-scene" class="mobile-nav-link py-2 border-b border-white/5 hover:text-champagne">01. Grand Entrance</a>
+        <a href="#showroom-scene" class="mobile-nav-link py-2 border-b border-white/5 hover:text-champagne">02. Couture Wardrobes</a>
+        <a href="#changing-room-scene" class="mobile-nav-link py-2 border-b border-white/5 hover:text-champagne">03. The Changing Room</a>
+        <a href="#brand-story-scene" class="mobile-nav-link py-2 border-b border-white/5 hover:text-champagne">04. Maison Philosophy</a>
+        <a href="#concierge-scene" class="mobile-nav-link py-2 hover:text-champagne">05. Vintage Phone Concierge</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       SCENE 1: THE GRAND ENTRANCE — REAL 3D ARCHITECTURAL DOORS (THREE.JS)
+  ====================================================================== -->
+  <section id="entrance-scene" class="relative w-full min-h-screen flex flex-col justify-between overflow-hidden pt-16 sm:pt-20">
+    <!-- Three.js WebGL Canvas Container -->
+    <div id="entrance-canvas-container" class="absolute inset-0 w-full h-full cursor-pointer" title="Click or tap the boutique doors to enter"></div>
+
+    <!-- Architectural Vignette Gradient Overlay -->
+    <div class="absolute inset-0 pointer-events-none bg-gradient-to-b from-obsidian/80 via-transparent to-obsidian/95"></div>
+
+    <!-- Top Architectural Facade Plaque -->
+    <div class="relative z-10 text-center pt-8 sm:pt-12 px-4 pointer-events-none">
+      <p class="text-[10px] sm:text-xs uppercase tracking-[0.42em] text-champagne/90 mb-2" id="entrance-flagship-label">Flagship Salon · Place Vendôme &amp; New Delhi</p>
+      <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-light tracking-[0.22em] uppercase text-ivory drop-shadow-[0_6px_24px_rgba(0,0,0,0.9)]" id="entrance-brand-title">
+        MAISON VALÉRIE
+      </h1>
+      <div class="w-24 h-[1px] bg-gradient-to-r from-transparent via-champagne to-transparent mx-auto mt-4"></div>
+    </div>
+
+    <!-- Center-Bottom Interactive Threshold Prompt -->
+    <div id="entrance-prompt-panel" class="relative z-10 pb-12 sm:pb-16 px-4 flex flex-col items-center text-center transition-all duration-700">
+      <p class="font-serif italic text-xl sm:text-2xl md:text-3xl text-ivory/95 tracking-wide mb-2">
+        “YOUR EXPERIENCE BEGINS HERE”
+      </p>
+      <p class="text-[11px] uppercase tracking-[0.28em] text-stonewarm mb-6 max-w-md">
+        Tap the sculpted doors or step across the threshold to illuminate the salon
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <button id="enter-boutique-btn" type="button"
+          class="group relative px-8 py-4 bg-obsidian/85 border border-champagne text-ivory hover:bg-champagne hover:text-obsidian transition-all duration-500 text-xs uppercase tracking-[0.3em] shadow-[0_0_40px_rgba(212,175,55,0.2)]">
+          <span class="relative z-10 flex items-center gap-3">
+            <span>Open Boutique Doors</span>
+            <span class="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
+          </span>
+        </button>
+
+        <button id="toggle-door-state-btn" type="button"
+          class="hidden px-5 py-4 bg-espresso/80 border border-champagne/40 text-champagne hover:border-champagne text-[10px] uppercase tracking-[0.25em] transition-colors">
+          Close Salon Doors
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SCENE 2: THE SHOWROOM — INTERACTIVE 3D-PERSPECTIVE WARDROBES
+  ====================================================================== -->
+  <section id="showroom-scene" class="relative py-24 sm:py-32 px-4 sm:px-8 bg-gradient-to-b from-obsidian via-espresso to-obsidian border-t border-champagne/15">
+    <div class="max-w-7xl mx-auto">
+      <!-- Showroom Architectural Header -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-14 sm:mb-20 gap-6 reveal-on-scroll">
+        <div>
+          <span class="text-[11px] uppercase tracking-[0.35em] text-champagne block mb-3">Act I · The Grand Salon</span>
+          <h2 class="font-serif text-4xl sm:text-5xl md:text-6xl font-light tracking-[0.08em] text-ivory leading-tight">
+            THE COUTURE WARDROBES
+          </h2>
+        </div>
+        <div class="max-w-md">
+          <p class="text-sm text-stonewarm leading-relaxed">
+            Six bespoke architectural armoires house our seasonal and heritage collections. Select any wardrobe to swing open its fluted doors, inspect garments on the brass rail, or send looks directly to your private changing room.
+          </p>
+        </div>
+      </div>
+
+      <!-- Collection Filter / Quick Open Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-8 mb-10 border-b border-champagne/15">
+        <div class="flex flex-wrap items-center gap-2" id="wardrobe-quick-pills">
+          <!-- Populated dynamically from BOUTIQUE_CONFIG -->
+        </div>
+        <button id="close-all-wardrobes-btn" type="button"
+          class="px-4 py-2 border border-champagne/30 text-[10px] uppercase tracking-[0.22em] text-stonewarm hover:text-champagne hover:border-champagne transition-colors">
+          Close All Wardrobes
+        </button>
+      </div>
+
+      <!-- 6 Interactive Architectural Wardrobes Grid -->
+      <div id="wardrobes-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SCENE 3: THE CHANGING ROOM — "LET'S SEE HOW IT LOOKS ON YOU"
+  ====================================================================== -->
+  <section id="changing-room-scene" class="relative py-24 sm:py-32 px-4 sm:px-8 bg-velvet/60 border-t border-champagne/20 overflow-hidden">
+    <!-- Warm Sconce Lighting Ambience -->
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[720px] h-[340px] bg-champagne/10 blur-[120px] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto relative z-10">
+      <!-- Changing Room Header -->
+      <div class="text-center max-w-3xl mx-auto mb-14 sm:mb-16 reveal-on-scroll">
+        <span class="text-[11px] uppercase tracking-[0.38em] text-champagne block mb-3">Act II · Private Fitting Suite N° 04</span>
+        <h2 class="font-serif text-4xl sm:text-5xl md:text-6xl font-light tracking-[0.06em] text-ivory mb-4">
+          “LET’S SEE HOW IT LOOKS ON YOU”
+        </h2>
+        <p class="text-sm text-stonewarm leading-relaxed">
+          Every silhouette you explore or select is pressed and hung in your private fitting suite. Compare proportions side-by-side in our triptych bevel mirror, curate your favorites, or reserve these exact garments for an in-person salon fitting.
+        </p>
+      </div>
+
+      <!-- Changing Room Spatial Architecture: Mirror Stage + Side Garment Rail & Stool -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+
+        <!-- LEFT / CENTER (8 cols): Triptych Vanity Mirror & Comparison Stage -->
+        <div class="lg:col-span-8 vanity-mirror-frame p-5 sm:p-8 flex flex-col justify-between relative">
+          <!-- Mirror Top Brass Plaque & Mode Toggle -->
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-6 border-b border-champagne/20">
+            <div class="flex items-center gap-3">
+              <span class="w-2 h-2 rounded-full bg-champagne animate-pulse"></span>
+              <span class="text-[11px] uppercase tracking-[0.25em] text-champagne">Atelier Triptych Mirror</span>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button id="mirror-single-mode-btn" type="button"
+                class="px-3.5 py-1.5 text-[10px] uppercase tracking-[0.2em] border border-champagne bg-champagne text-obsidian font-medium transition-colors">
+                Single Silhouette
+              </button>
+              <button id="mirror-compare-mode-btn" type="button"
+                class="px-3.5 py-1.5 text-[10px] uppercase tracking-[0.2em] border border-champagne/35 text-ivory hover:border-champagne transition-colors">
+                Compare Two Looks
+              </button>
+            </div>
+          </div>
+
+          <!-- Mirror Glass Display Area -->
+          <div id="mirror-stage-content" class="min-h-[430px] flex items-center justify-center relative mirror-glass-sheen border border-champagne/15 p-4 sm:p-6">
+            <!-- Dynamically populated with active fitting room outfit(s) -->
+          </div>
+
+          <!-- Bottom Bouclé Stool & Mirror Lighting Accent Bar -->
+          <div class="mt-6 pt-5 border-t border-champagne/15 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3 text-xs text-stonewarm">
+              <!-- Minimalist SVG Stool Icon -->
+              <svg class="w-6 h-6 text-champagne shrink-0" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3">
+                <rect x="6" y="10" width="20" height="5" rx="2" />
+                <line x1="9" y1="15" x2="7" y2="27" />
+                <line x1="23" y1="15" x2="25" y2="27" />
+                <line x1="8" y1="21" x2="24" y2="21" />
+              </svg>
+              <span>Bouclé Ottoman &amp; 2700K Warm Salon Sconces Active</span>
+            </div>
+
+            <button id="book-fitting-room-looks-btn" type="button"
+              class="w-full sm:w-auto px-6 py-3 bg-champagne text-obsidian hover:bg-goldsoft text-[11px] font-medium uppercase tracking-[0.24em] transition-colors">
+              Request Physical Trial for Suite Looks
+            </button>
+          </div>
+        </div>
+
+        <!-- RIGHT (4 cols): Side Brass Garment Rack & Recently Explored -->
+        <div class="lg:col-span-4 bg-espresso/95 border border-champagne/25 p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between pb-4 mb-4 border-b border-champagne/20">
+              <div>
+                <span class="text-[10px] uppercase tracking-[0.25em] text-champagne block">Suite Garment Rail</span>
+                <h3 class="font-serif text-2xl text-ivory mt-0.5">Selected &amp; Explored</h3>
+              </div>
+              <button id="clear-rack-btn" type="button" class="text-[10px] uppercase tracking-[0.18em] text-stonewarm hover:text-champagne underline">
+                Clear Rail
+              </button>
+            </div>
+
+            <!-- Hanging Rail List -->
+            <div id="fitting-room-rack-list" class="space-y-3 max-h-[390px] overflow-y-auto pr-1">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+
+          <!-- Recently Viewed History Strip -->
+          <div class="mt-6 pt-4 border-t border-champagne/15">
+            <span class="text-[10px] uppercase tracking-[0.22em] text-stonewarm block mb-2.5">Recently Explored Pieces</span>
+            <div id="recently-viewed-strip" class="flex items-center gap-2 overflow-x-auto pb-1">
+              <!-- Thumbnails populated dynamically -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SCENE 4: THE BRAND STORY — EDITORIAL CAMPAIGN
+  ====================================================================== -->
+  <section id="brand-story-scene" class="relative py-28 sm:py-36 px-4 sm:px-8 bg-obsidian border-t border-champagne/15 overflow-hidden">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+
+        <!-- Editorial Left Column: Parallax Campaign Photography -->
+        <div class="lg:col-span-6 relative">
+          <div class="relative overflow-hidden border border-champagne/25 aspect-[4/5] bg-espresso">
+            <img
+              src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1200&q=85"
+              onerror="this.src='https://placehold.co/800x1000/15110E/D4AF37?text=MAISON+VALERIE+ATELIER'"
+              alt="Maison Valérie Haute Couture Editorial Campaign"
+              class="w-full h-full object-cover object-center scale-105 transition-transform duration-1000"
+              id="editorial-parallax-img"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent"></div>
+            <div class="absolute bottom-6 left-6 right-6 flex items-end justify-between">
+              <div>
+                <p class="text-[10px] uppercase tracking-[0.3em] text-champagne">Autumn / Winter Couture</p>
+                <p class="font-serif italic text-xl text-ivory">Atelier Hand-Draped Silk &amp; Zardozi</p>
+              </div>
+              <span class="text-[10px] tracking-[0.25em] uppercase text-stonewarm">Fig. 01</span>
+            </div>
+          </div>
+
+          <!-- Floating Secondary Detail Inset -->
+          <div class="hidden sm:block w-48 md:w-56 border border-champagne/40 bg-espresso p-2 shadow-2xl -mt-20 ml-auto mr-6 relative z-10">
+            <img
+              src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=600&q=80"
+              onerror="this.src='https://placehold.co/400x500/1E1713/D4AF37?text=BESPOKE+CRAFT'"
+              alt="Couture Seamstress Craftsmanship"
+              class="w-full h-44 object-cover"
+            />
+            <p class="text-[9px] uppercase tracking-[0.24em] text-champagne pt-2 px-1">420 Hours Per Silhouette</p>
+          </div>
+        </div>
+
+        <!-- Editorial Right Column: Manifesto & Craftsmanship Pillars -->
+        <div class="lg:col-span-6 space-y-8 reveal-on-scroll">
+          <span class="text-[11px] uppercase tracking-[0.38em] text-champagne block">Act III · The Maison’s Soul</span>
+
+          <h2 class="font-serif text-4xl sm:text-5xl md:text-6xl font-light leading-[1.1] text-ivory">
+            “NOT JUST WHAT YOU WEAR. <span class="italic text-champagne">HOW YOU MAKE THEM FEEL.</span>”
+          </h2>
+
+          <p class="text-base text-stonewarm leading-relaxed font-light">
+            Founded on the belief that true luxury whispers rather than announces, our atelier unites Parisian architectural moulage with centuries-old handloom mastery. Every garment is cut individually to order—never mass-produced—allowing fluid movement, weightless structure, and an unmistakable presence the moment you enter a room.
+          </p>
+
+          <!-- Three Craftsmanship Pillars -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 border-t border-champagne/20">
+            <div>
+              <span class="font-serif text-2xl text-champagne block mb-1">01.</span>
+              <h3 class="text-xs uppercase tracking-[0.22em] text-ivory mb-2">Bespoke Draping</h3>
+              <p class="text-xs text-stonewarm leading-relaxed">Sculpted directly on anatomical forms for effortless posture and silhouette balance.</p>
+            </div>
+            <div>
+              <span class="font-serif text-2xl text-champagne block mb-1">02.</span>
+              <h3 class="text-xs uppercase tracking-[0.22em] text-ivory mb-2">Rare Textiles</h3>
+              <p class="text-xs text-stonewarm leading-relaxed">Mulberry silks, hand-spun organza, and pure metallic threads sourced from heritage mills.</p>
+            </div>
+            <div>
+              <span class="font-serif text-2xl text-champagne block mb-1">03.</span>
+              <h3 class="text-xs uppercase tracking-[0.22em] text-ivory mb-2">Private Fittings</h3>
+              <p class="text-xs text-stonewarm leading-relaxed">One-on-one styling sessions in our candlelit salon with master tailors in attendance.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SCENE 5: THE FINAL EXPERIENCE — VINTAGE 3D ROTARY TELEPHONE CONCIERGE
+  ====================================================================== -->
+  <section id="concierge-scene" class="relative py-24 sm:py-32 px-4 sm:px-8 bg-gradient-to-b from-obsidian via-espresso to-obsidian border-t border-champagne/25 overflow-hidden">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal-on-scroll">
+        <span class="text-[11px] uppercase tracking-[0.38em] text-champagne block mb-3">Finale · Private Salon Concierge</span>
+        <h2 class="font-serif text-4xl sm:text-5xl md:text-6xl font-light text-ivory tracking-wide mb-3">
+          “YOUR NEXT LOOK IS JUST ONE CALL AWAY.”
+        </h2>
+        <p class="text-xs sm:text-sm uppercase tracking-[0.28em] text-champagne/90">
+          BOOK YOUR PERSONAL BOUTIQUE EXPERIENCE
+        </p>
+      </div>
+
+      <!-- Interactive 3D Vintage Rotary Telephone Pedestal + Live Booking Concierge -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+        <!-- 3D Vintage Rotary Telephone Interactive Canvas (6 cols) -->
+        <div class="lg:col-span-6 flex flex-col items-center">
+          <div class="relative w-full h-[380px] sm:h-[450px] border border-champagne/30 bg-obsidian/90 overflow-hidden shadow-[0_30px_90px_rgba(0,0,0,0.95)]">
+            <!-- Three.js Vintage Rotary Telephone Scene -->
+            <div id="phone-canvas-container" class="w-full h-full cursor-pointer" title="Click or tap the vintage telephone to lift the receiver"></div>
+
+            <!-- Interactive Floating Ring Trigger Badge -->
+            <div class="absolute bottom-5 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center w-full px-4">
+              <button id="ring-phone-trigger-btn" type="button"
+                class="phone-beacon px-6 py-3 bg-obsidian/90 border border-champagne text-champagne hover:bg-champagne hover:text-obsidian text-[11px] uppercase tracking-[0.26em] transition-all flex items-center gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-champagne"></span>
+                <span id="phone-cta-label">Tap Vintage Telephone to Connect</span>
+              </button>
+            </div>
+          </div>
+          <p class="text-[11px] text-stonewarm tracking-[0.16em] uppercase mt-3 text-center">
+            Drag to inspect brass rotary dial · Tap receiver to open private appointment line
+          </p>
+        </div>
+
+        <!-- Private Appointment Booking Form & WhatsApp Concierge (6 cols) -->
+        <div class="lg:col-span-6 bg-espresso/95 border border-champagne/30 p-6 sm:p-10 shadow-2xl" id="booking-panel-card">
+          <div class="flex items-center justify-between pb-5 mb-6 border-b border-champagne/20">
+            <div>
+              <span class="text-[10px] uppercase tracking-[0.28em] text-champagne block">Direct Atelier Line</span>
+              <h3 class="font-serif text-2xl sm:text-3xl text-ivory mt-1">Reserve Private Appointment</h3>
+            </div>
+            <span id="receiver-status-pill" class="px-3 py-1 text-[10px] uppercase tracking-[0.2em] border border-champagne/30 text-stonewarm">
+              Line Ready
+            </span>
+          </div>
+
+          <!-- Booking Form -->
+          <form id="boutique-booking-form" class="space-y-4" novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="booking-name" class="block text-[10px] uppercase tracking-[0.22em] text-stonewarm mb-1.5">Full Name *</label>
+                <input id="booking-name" name="name" type="text" required placeholder="e.g. Aarohi Singhania"
+                  class="w-full bg-obsidian/90 border border-champagne/25 focus:border-champagne px-3.5 py-3 text-sm text-ivory placeholder-stonewarm/40 focus:outline-none" />
+              </div>
+              <div>
+                <label for="booking-phone" class="block text-[10px] uppercase tracking-[0.22em] text-stonewarm mb-1.5">Phone / WhatsApp *</label>
+                <input id="booking-phone" name="phone" type="tel" required placeholder="+91 98XXX XXXXX"
+                  class="w-full bg-obsidian/90 border border-champagne/25 focus:border-champagne px-3.5 py-3 text-sm text-ivory placeholder-stonewarm/40 focus:outline-none" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="booking-date" class="block text-[10px] uppercase tracking-[0.22em] text-stonewarm mb-1.5">Preferred Date *</label>
+                <input id="booking-date" name="date" type="date" required
+                  class="w-full bg-obsidian/90 border border-champagne/25 focus:border-champagne px-3.5 py-3 text-sm text-ivory focus:outline-none" />
+              </div>
+              <div>
+                <label for="booking-time" class="block text-[10px] uppercase tracking-[0.22em] text-stonewarm mb-1.5">Preferred Salon Slot *</label>
+                <select id="booking-time" name="time" required
+                  class="w-full bg-obsidian/90 border border-champagne/25 focus:border-champagne px-3.5 py-3 text-sm text-ivory focus:outline-none">
+                  <option value="">Select Private Slot</option>
+                  <option value="11:00 AM — Morning Champagne Viewing">11:00 AM — Morning Champagne Viewing</option>
+                  <option value="02:30 PM — Afternoon Couture Trial">02:30 PM — Afternoon Couture Trial</option>
+                  <option value="05:00 PM — Sunset Bridal & Evening Salon">05:00 PM — Sunset Bridal &amp; Evening Salon</option>
+                  <option value="07:30 PM — After-Hours Private Suite">07:30 PM — After-Hours Private Suite</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Selected Outfits Summary Attached Automatically -->
+            <div>
+              <label for="booking-outfits" class="block text-[10px] uppercase tracking-[0.22em] text-stonewarm mb-1.5">
+                Selected Pieces for Trial (Auto-Synced from Changing Room)
+              </label>
+              <input id="booking-outfits" name="outfits" type="text"
+                placeholder="No pieces selected yet — or type any collection preference"
+                class="w-full bg-obsidian/90 border border-champagne/25 focus:border-champagne px-3.5 py-2.5 text-xs text-champagne placeholder-stonewarm/40 focus:outline-none" />
+            </div>
+
+            <div>
+              <label for="booking-notes" class="block text-[10px] uppercase tracking-[0.22em] text-stonewarm mb-1.5">Bespoke Notes / Measurements (Optional)</label>
+              <textarea id="booking-notes" name="notes" rows="2" placeholder="Occasion date, custom tailoring preferences, or bridal party details..."
+                class="w-full bg-obsidian/90 border border-champagne/25 focus:border-champagne px-3.5 py-2.5 text-sm text-ivory placeholder-stonewarm/40 focus:outline-none"></textarea>
+            </div>
+
+            <!-- Validation / Status Feedback Banner -->
+            <div id="booking-feedback-box" class="hidden p-4 border text-xs leading-relaxed"></div>
+
+            <!-- Action Buttons: Submit Appointment + Direct WhatsApp Concierge -->
+            <div class="pt-2 flex flex-col sm:flex-row gap-3">
+              <button type="submit" id="submit-booking-btn"
+                class="flex-1 px-6 py-3.5 bg-champagne text-obsidian hover:bg-goldsoft font-medium text-xs uppercase tracking-[0.24em] transition-colors">
+                Confirm Private Appointment
+              </button>
+
+              <button type="button" id="whatsapp-booking-btn"
+                class="px-5 py-3.5 border border-champagne/50 text-champagne hover:bg-champagne/15 text-xs uppercase tracking-[0.2em] transition-colors flex items-center justify-center gap-2">
+                <span>WhatsApp Concierge</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       ARCHITECTURAL FOOTER (POPULATED FROM BOUTIQUE_CONFIG)
+  ====================================================================== -->
+  <footer class="bg-obsidian border-t border-champagne/20 py-16 px-4 sm:px-8 text-stonewarm">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-white/10">
+      <div>
+        <h4 class="font-serif text-2xl tracking-[0.2em] uppercase text-ivory mb-3" id="footer-brand-name">MAISON VALÉRIE</h4>
+        <p class="text-xs leading-relaxed max-w-sm" id="footer-tagline">
+          Haute Couture Atelier &amp; Private Bridal Salon. Crafted by appointment for discerning collectors.
+        </p>
+      </div>
+
+      <div class="space-y-2 text-xs">
+        <span class="text-[10px] uppercase tracking-[0.28em] text-champagne block mb-2">Flagship Salon &amp; Hours</span>
+        <p id="footer-address">[EDITABLE ADDRESS: 14 Rue de la Paix / Luxury Boulevard]</p>
+        <p id="footer-hours">[EDITABLE HOURS: Tue – Sun · 11:00 AM – 8:30 PM]</p>
+        <p class="pt-1">
+          <a id="footer-phone-link" href="tel:+910000000000" class="text-ivory hover:text-champagne transition-colors">+91 00000 00000</a>
+        </p>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <span class="text-[10px] uppercase tracking-[0.28em] text-champagne block mb-2">Private Client Relations</span>
+        <div class="flex flex-wrap gap-4" id="footer-socials">
+          <!-- Populated from BOUTIQUE_CONFIG.socials -->
+        </div>
+        <p class="text-[11px] text-stonewarm/70 pt-2">
+          All brand details, catalog items, and booking endpoints are centralized in <code class="text-champagne">BOUTIQUE_CONFIG</code>.
+        </p>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto pt-8 flex flex-col sm:flex-row items-center justify-between text-[11px] tracking-[0.18em] uppercase text-stonewarm/70 gap-4">
+      <span>&copy; <span id="footer-year">2026</span> <span id="footer-copyright-brand">MAISON VALÉRIE</span>. All Rights Reserved.</span>
+      <span>Digital Flagship Experience</span>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MODAL 1: EDITORIAL PRODUCT ATELIER INSPECTOR
+  ====================================================================== -->
+  <div id="product-detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-obsidian/90 backdrop-blur-md">
+    <div class="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto bg-espresso border border-champagne/40 shadow-[0_30px_100px_rgba(0,0,0,0.95)] grid grid-cols-1 md:grid-cols-12">
+      <!-- Close Modal Button -->
+      <button id="close-product-modal-btn" type="button" aria-label="Close Product Details"
+        class="absolute top-4 right-4 z-20 w-10 h-10 bg-obsidian/80 border border-champagne/40 text-ivory hover:text-champagne flex items-center justify-center text-lg">
+        &times;
+      </button>
+
+      <!-- Editorial Garment Photography -->
+      <div class="md:col-span-6 relative bg-obsidian min-h-[340px] md:min-h-[540px]">
+        <img id="modal-product-img" src="" alt="" class="w-full h-full object-cover" />
+        <span id="modal-product-collection" class="absolute top-4 left-4 px-3 py-1 bg-obsidian/85 border border-champagne/40 text-[10px] uppercase tracking-[0.25em] text-champagne"></span>
+      </div>
+
+      <!-- Product Specifications & Couture Actions -->
+      <div class="md:col-span-6 p-6 sm:p-8 flex flex-col justify-between space-y-6">
+        <div class="space-y-4">
+          <div>
+            <p id="modal-product-code" class="text-[10px] uppercase tracking-[0.26em] text-stonewarm mb-1"></p>
+            <h3 id="modal-product-name" class="font-serif text-3xl sm:text-4xl text-ivory font-light leading-tight"></h3>
+            <p id="modal-product-price" class="font-serif text-2xl text-champagne mt-2"></p>
+          </div>
+
+          <p id="modal-product-desc" class="text-xs sm:text-sm text-stonewarm leading-relaxed"></p>
+
+          <!-- Fabric Provenance -->
+          <div class="p-3.5 bg-obsidian/70 border border-champagne/20">
+            <span class="text-[10px] uppercase tracking-[0.22em] text-champagne block mb-1">Textile &amp; Atelier Craft</span>
+            <p id="modal-product-fabric" class="text-xs text-ivory"></p>
+          </div>
+
+          <!-- Size Selector -->
+          <div>
+            <span class="text-[10px] uppercase tracking-[0.22em] text-stonewarm block mb-2">Available Couture Sizes</span>
+            <div id="modal-product-sizes" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- Color Selector -->
+          <div>
+            <span class="text-[10px] uppercase tracking-[0.22em] text-stonewarm block mb-2">Atelier Palette</span>
+            <div id="modal-product-colors" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+
+        <!-- Primary Couture Action Buttons -->
+        <div class="space-y-2.5 pt-4 border-t border-champagne/20">
+          <button id="modal-hang-changing-btn" type="button"
+            class="w-full py-3.5 bg-champagne text-obsidian hover:bg-goldsoft text-xs font-medium uppercase tracking-[0.24em] transition-colors">
+            Hang in Changing Room Suite
+          </button>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <button id="modal-wishlist-btn" type="button"
+              class="py-3 border border-champagne/40 text-ivory hover:border-champagne hover:text-champagne text-[10px] uppercase tracking-[0.2em] transition-colors">
+              Save to Wishlist
+            </button>
+            <button id="modal-inquire-btn" type="button"
+              class="py-3 border border-champagne/40 text-champagne hover:bg-champagne/15 text-[10px] uppercase tracking-[0.2em] transition-colors">
+              Book Private Trial
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       DRAWER 2: WISHLIST & SAVED COUTURE DRAWER
+  ====================================================================== -->
+  <div id="wishlist-drawer-overlay" class="fixed inset-0 z-50 hidden bg-obsidian/80 backdrop-blur-sm justify-end">
+    <div class="w-full max-w-md bg-espresso border-l border-champagne/30 h-full p-6 sm:p-8 flex flex-col justify-between overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between pb-5 mb-6 border-b border-champagne/20">
+          <div>
+            <span class="text-[10px] uppercase tracking-[0.28em] text-champagne block">Curated Archive</span>
+            <h3 class="font-serif text-2xl text-ivory">Your Saved Wishlist</h3>
+          </div>
+          <button id="close-wishlist-btn" type="button" class="w-9 h-9 border border-champagne/30 text-ivory hover:text-champagne flex items-center justify-center">&times;</button>
+        </div>
+
+        <div id="wishlist-items-container" class="space-y-4">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+
+      <div class="pt-6 border-t border-champagne/20 space-y-3">
+        <button id="move-wishlist-to-suite-btn" type="button"
+          class="w-full py-3.5 bg-champagne text-obsidian hover:bg-goldsoft text-xs font-medium uppercase tracking-[0.22em] transition-colors">
+          Send All to Changing Room
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       SUBTLE TOAST NOTIFICATION BANNER
+  ====================================================================== -->
+  <div id="atelier-toast" class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-400 bg-espresso border border-champagne px-5 py-3.5 shadow-2xl max-w-sm">
+    <p id="atelier-toast-text" class="text-xs uppercase tracking-[0.18em] text-ivory"></p>
+  </div>
+
+  <!-- =====================================================================
+       APPLICATION SCRIPT: CENTRALIZED CONFIG, 3D SCENES & INTERACTIVE LOGIC
+  ====================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * 1. CENTRALIZED BOUTIQUE CONFIGURATION (EDITABLE BRAND & CATALOG HUB)
+     * =========================================================================
+     * All boutique details, contact numbers, colors, API endpoints, and the
+     * 6 wardrobe collections live here for effortless customization.
+     */
+    const BOUTIQUE_CONFIG = {
+      brandName: "MAISON VALÉRIE",
+      monogram: "MV",
+      subTitle: "Haute Couture Atelier",
+      flagshipLocationLabel: "Flagship Salon · Place Vendôme & New Delhi",
+      tagline: "Haute Couture Atelier & Private Bridal Salon. Crafted by appointment for discerning collectors.",
+      address: "[EDITABLE ADDRESS: 14 Heritage Promenade, Luxury District]",
+      phone: "+91 98000 00000", // [EDITABLE PHONE NUMBER]
+      whatsappNumber: "919800000000", // [EDITABLE WHATSAPP NUMBER — digits only with country code]
+      openingHours: "Tuesday – Sunday · 11:00 AM – 8:30 PM (Private Viewings by Appointment)",
+      /**
+       * [EDITABLE BOOKING ENDPOINT]
+       * Set this to your real CRM / Webhook / Backend API URL (e.g., "https://api.yourdomain.com/bookings").
+       * When null, the concierge validates your appointment and provides a transparent dossier + direct WhatsApp dispatch.
+       */
+      bookingEndpoint: null,
+      colors: {
+        obsidian: "#0B0908",
+        espresso: "#15110E",
+        champagne: "#D4AF37",
+        ivory: "#F5EFE6"
+      },
+      socials: [
+        { label: "Instagram", url: "https://instagram.com" },
+        { label: "Pinterest Editorial", url: "https://pinterest.com" },
+        { label: "Lookbook Archive", url: "#showroom-scene" }
+      ],
+      collections: [
+        {
+          id: "new-arrivals",
+          title: "New Arrivals",
+          subtitle: "Atelier Autumn / Winter Capsule",
+          doorPlaque: "SALON I · NOUVEAUTÉS",
+          items: [
+            {
+              id: "na-01",
+              code: "MV-AW26-01",
+              name: "L’Aurore Sculpted Silk Column Gown",
+              price: "₹1,85,000",
+              numericPrice: 185000,
+              fabric: "100% Double-Faced Mulberry Silk Satin with Hand-Rolled Boning",
+              sizes: ["XS", "S", "M", "L", "Bespoke"],
+              colors: ["Champagne Gold", "Obsidian Noir"],
+              image: "https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=900&q=85",
+              description: "Bias-cut architectural evening column featuring a hand-draped asymmetrical cowl neckline and liquid train."
+            },
+            {
+              id: "na-02",
+              code: "MV-AW26-02",
+              name: "Sovereign Velvet & Brass Cape Ensemble",
+              price: "₹2,10,000",
+              numericPrice: 210000,
+              fabric: "Silk-Pile Micro Velvet with Antique Bullion Wire Embroidery",
+              sizes: ["S", "M", "L", "Bespoke"],
+              colors: ["Deep Espresso", "Midnight Burgundy"],
+              image: "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=900&q=85",
+              description: "Floor-sweeping structured opera cape paired with tailored cigarette trousers for commanding evening entrances."
+            },
+            {
+              id: "na-03",
+              code: "MV-AW26-03",
+              name: "Nocturne Organza Pleated Trench Dress",
+              price: "₹1,42,000",
+              numericPrice: 142000,
+              fabric: "Crisp Silk Organza & Virgin Wool Gabardine",
+              sizes: ["XS", "S", "M", "L"],
+              colors: ["Warm Ivory", "Smoked Bronze"],
+              image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=85",
+              description: "Translucent hand-pleated organza panels layered over a razor-sharp belted atelier bodice."
+            }
+          ]
+        },
+        {
+          id: "party-wear",
+          title: "Party Wear",
+          subtitle: "Soirée & Cocktail Couture",
+          doorPlaque: "SALON II · SOIRÉE",
+          items: [
+            {
+              id: "pw-01",
+              code: "MV-SR-11",
+              name: "Celeste Crystal-Fringed Cocktail Slip",
+              price: "₹1,64,000",
+              numericPrice: 164000,
+              fabric: "Heavy Silk Crepe de Chine with Hand-Strung Glass Bugle Beads",
+              sizes: ["XS", "S", "M", "L"],
+              colors: ["Liquid Silver", "Champagne"],
+              image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=900&q=85",
+              description: "Captures candlelight with every movement through kinetic hand-knotted crystal fringe along the hem."
+            },
+            {
+              id: "pw-02",
+              code: "MV-SR-12",
+              name: "Minuit Corseted Tuxedo Mini",
+              price: "₹1,38,000",
+              numericPrice: 138000,
+              fabric: "Italian Barathea Wool with Duchess Silk Lapels",
+              sizes: ["XS", "S", "M", "L", "Bespoke"],
+              colors: ["Jet Black", "Ivory Pearl"],
+              image: "https://images.unsplash.com/photo-1550614000-4895a10e1bfd?auto=format&fit=crop&w=900&q=85",
+              description: "Internal 14-bone couture corset engineered beneath sharp peak lapels for sculpted evening poise."
+            }
+          ]
+        },
+        {
+          id: "ethnic-wear",
+          title: "Ethnic Wear",
+          subtitle: "Heritage Handloom & Zardozi",
+          doorPlaque: "SALON III · HÉRITAGE",
+          items: [
+            {
+              id: "ew-01",
+              code: "MV-HR-21",
+              name: "Maharani Kanjeevaram Tissue Anarkali",
+              price: "₹2,45,000",
+              numericPrice: 245000,
+              fabric: "Pure Gold-Zari Silk Tissue with Resham & Dabka Handwork",
+              sizes: ["S", "M", "L", "XL", "Bespoke"],
+              colors: ["Burnished Gold", "Antique Rose"],
+              image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=900&q=85",
+              description: "Thirty-two kalis of handwoven Banarasi and Kanjeevaram tissue crowned with heirloom zardozi borders."
+            },
+            {
+              id: "ew-02",
+              code: "MV-HR-22",
+              name: "Noor-e-Khass Hand-Embroidered Saree Set",
+              price: "₹1,95,000",
+              numericPrice: 195000,
+              fabric: "Hand-Spun Chanderi Silk Organza with Pearl & Cutdana Work",
+              sizes: ["Free Size + Custom Blouse"],
+              colors: ["Alabaster Ivory", "Pistachio Mist"],
+              image: "https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=900&q=85",
+              description: "Featherlight organza drape accented with botanical pearl motifs and a sculpted sweetheart blouse."
+            }
+          ]
+        },
+        {
+          id: "western-wear",
+          title: "Western Wear",
+          subtitle: "Architectural Tailoring",
+          doorPlaque: "SALON IV · TAILLEUR",
+          items: [
+            {
+              id: "ww-01",
+              code: "MV-TL-31",
+              name: "Vendôme Double-Breasted Silk Suit",
+              price: "₹1,56,000",
+              numericPrice: 156000,
+              fabric: "Structured Silk-Wool Crepe with Horn & Brass Buttons",
+              sizes: ["XS", "S", "M", "L", "Bespoke"],
+              colors: ["Sandstone", "Espresso"],
+              image: "https://images.unsplash.com/photo-1548624313-0396c75e4b1a?auto=format&fit=crop&w=900&q=85",
+              description: "Cinched waist blazer paired with wide-leg palazzo trousers cut for an elongated architectural line."
+            },
+            {
+              id: "ww-02",
+              code: "MV-TL-32",
+              name: "Atelier Draped Asymmetric Midi",
+              price: "₹1,28,000",
+              numericPrice: 128000,
+              fabric: "Heavyweight Japanese Triacetate & Silk",
+              sizes: ["XS", "S", "M", "L"],
+              colors: ["Terracotta Clay", "Onyx"],
+              image: "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=900&q=85",
+              description: "Sculptural shoulder twist cascades into an effortlessly fluid midi skirt."
+            }
+          ]
+        },
+        {
+          id: "bridal-collection",
+          title: "Bridal Collection",
+          subtitle: "Ceremonial Masterworks",
+          doorPlaque: "SALON V · LA MARIÉE",
+          items: [
+            {
+              id: "bc-01",
+              code: "MV-BR-41",
+              name: "Impératrice Crimson Zardozi Lehenga",
+              price: "₹4,80,000",
+              numericPrice: 480000,
+              fabric: "Pure Mulberry Raw Silk with 24K Gold-Plated Silver Thread",
+              sizes: ["Bespoke Couture Fit"],
+              colors: ["Sindoor Crimson", "Royal Maroon"],
+              image: "https://images.unsplash.com/photo-1594552072238-b8a33785b261?auto=format&fit=crop&w=900&q=85",
+              description: "Our signature bridal heirloom requiring 680 hours of master karigar hand-embroidery and double veil."
+            },
+            {
+              id: "bc-02",
+              code: "MV-BR-42",
+              name: "Étoile Cathedral Lace & Silk Gown",
+              price: "₹3,65,000",
+              numericPrice: 365000,
+              fabric: "Alençon Lace Appliqué over Duchesse Silk Satin",
+              sizes: ["XS", "S", "M", "L", "Bespoke"],
+              colors: ["Chantilly Ivory", "Soft Blush"],
+              image: "https://images.unsplash.com/photo-1546804784-816ea7521a08?auto=format&fit=crop&w=900&q=85",
+              description: "Dramatic detachable cathedral train and illusion corset crafted for unforgettable vows."
+            }
+          ]
+        },
+        {
+          id: "everyday-luxury",
+          title: "Everyday Luxury",
+          subtitle: "Effortless Day-to-Dusk",
+          doorPlaque: "SALON VI · QUOTIDIEN",
+          items: [
+            {
+              id: "el-01",
+              code: "MV-QD-51",
+              name: "Cashmere & Silk Lounge Trench Coat",
+              price: "₹1,32,000",
+              numericPrice: 132000,
+              fabric: "85% Inner Mongolian Cashmere, 15% Mulberry Silk",
+              sizes: ["XS/S", "M/L"],
+              colors: ["Oatmeal Cream", "Camel"],
+              image: "https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?auto=format&fit=crop&w=900&q=85",
+              description: "Unlined double-faced cashmere wrap coat that drapes like a second skin from morning flights to gallery evenings."
+            },
+            {
+              id: "el-02",
+              code: "MV-QD-52",
+              name: "Riviera Pure Linen & Silk Resort Set",
+              price: "₹88,000",
+              numericPrice: 88000,
+              fabric: "Belgian Flax Linen Blended with Raw Tussar Silk",
+              sizes: ["XS", "S", "M", "L"],
+              colors: ["Sunlit Ecru", "Olive Sage"],
+              image: "https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=900&q=85",
+              description: "Relaxed kimono-sleeve shirt and high-waisted fluid trousers finished with mother-of-pearl buttons."
+            }
+          ]
+        }
+      ]
+    };
+
+    /**
+     * =========================================================================
+     * 2. PERSISTENT STATE MANAGEMENT (LOCALSTORAGE)
+     * =========================================================================
+     */
+    const STORAGE_KEYS = {
+      WISHLIST: 'mv_atelier_wishlist_v1',
+      RACK: 'mv_atelier_fitting_rack_v1',
+      RECENT: 'mv_atelier_recently_viewed_v1'
+    };
+
+    // Flatten all catalog items for instant lookup
+    const ALL_PRODUCTS = BOUTIQUE_CONFIG.collections.flatMap(col =>
+      col.items.map(item => ({ ...item, collectionId: col.id, collectionTitle: col.title }))
+    );
+
+    const AppState = {
+      wishlist: [],
+      fittingRack: [],
+      recentlyViewed: [],
+      mirrorMode: 'single', // 'single' | 'compare'
+      activeProductId: null,
+      compareProductIds: [],
+      modalProduct: null,
+      selectedSize: null,
+      selectedColor: null,
+      doorsOpen: false,
+      phoneReceiverLifted: false
+    };
+
+    function loadPersistedState() {
+      try {
+        const savedWishlist = JSON.parse(localStorage.getItem(STORAGE_KEYS.WISHLIST) || '[]');
+        const savedRack = JSON.parse(localStorage.getItem(STORAGE_KEYS.RACK) || '[]');
+        const savedRecent = JSON.parse(localStorage.getItem(STORAGE_KEYS.RECENT) || '[]');
+
+        AppState.wishlist = savedWishlist.filter(id => ALL_PRODUCTS.some(p => p.id === id));
+        AppState.fittingRack = savedRack.filter(id => ALL_PRODUCTS.some(p => p.id === id));
+        AppState.recentlyViewed = savedRecent.filter(id => ALL_PRODUCTS.some(p => p.id === id));
+
+        // Seed 2 signature pieces into the fitting room on first visit so the mirror immediately showcases luxury looks
+        if (AppState.fittingRack.length === 0 && savedRack.length === 0 && !localStorage.getItem('mv_initialized')) {
+          AppState.fittingRack = ['na-01', 'bc-01'];
+          AppState.recentlyViewed = ['na-01', 'bc-01'];
+          localStorage.setItem('mv_initialized', 'true');
+          savePersistedState();
+        }
+
+        if (AppState.fittingRack.length > 0) {
+          AppState.activeProductId = AppState.fittingRack[0];
+          AppState.compareProductIds = AppState.fittingRack.slice(0, 2);
+        }
+      } catch (err) {
+        console.warn('Storage read fallback:', err);
+      }
+    }
+
+    function savePersistedState() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.WISHLIST, JSON.stringify(AppState.wishlist));
+        localStorage.setItem(STORAGE_KEYS.RACK, JSON.stringify(AppState.fittingRack));
+        localStorage.setItem(STORAGE_KEYS.RECENT, JSON.stringify(AppState.recentlyViewed));
+      } catch (err) {
+        console.warn('Storage write fallback:', err);
+      }
+    }
+
+    function getProductById(id) {
+      return ALL_PRODUCTS.find(p => p.id === id) || null;
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('atelier-toast');
+      const text = document.getElementById('atelier-toast-text');
+      if (!toast || !text) return;
+      text.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 3200);
+    }
+
+    /**
+     * =========================================================================
+     * 3. AMBIENT WEB AUDIO SYNTHESIZER (NON-AUTOPLAYING LUXURY SALON AUDIO)
+     * =========================================================================
+     */
+    const AtelierAudio = {
+      ctx: null,
+      isPlaying: false,
+      masterGain: null,
+
+      toggle() {
+        if (!this.isPlaying) {
+          this.start();
+        } else {
+          this.stop();
+        }
+      },
+
+      start() {
+        try {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            this.ctx = new AudioCtx();
+            this.masterGain = this.ctx.createGain();
+            this.masterGain.gain.setValueAtTime(0.001, this.ctx.currentTime);
+            this.masterGain.connect(this.ctx.destination);
+
+            // Warm Fmaj9 ambient salon pad using soft sine/triangle harmonics
+            const freqs = [174.61, 220.0, 261.63, 329.63, 392.0];
+            freqs.forEach((f, idx) => {
+              const osc = this.ctx.createOscillator();
+              const oscGain = this.ctx.createGain();
+              osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+              osc.frequency.setValueAtTime(f, this.ctx.currentTime);
+              oscGain.gain.setValueAtTime(0.025 / (idx + 1), this.ctx.currentTime);
+              osc.connect(oscGain);
+              oscGain.connect(this.masterGain);
+              osc.start();
+            });
+          }
+          if (this.ctx.state === 'suspended') {
+            this.ctx.resume();
+          }
+          this.masterGain.gain.exponentialRampToValueAtTime(0.18, this.ctx.currentTime + 1.4);
+          this.isPlaying = true;
+          this.updateUI();
+          showToast('Atelier Soundscape Enabled');
+        } catch (e) {
+          console.warn('Web Audio unavailable:', e);
+        }
+      },
+
+      stop() {
+        if (this.ctx && this.masterGain) {
+          this.masterGain.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + 0.6);
+        }
+        this.isPlaying = false;
+        this.updateUI();
+        showToast('Atelier Soundscape Muted');
+      },
+
+      playChime(freq = 523.25) {
+        if (!this.isPlaying || !this.ctx) return;
+        try {
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          osc.frequency.exponentialRampToValueAtTime(freq * 1.5, now + 0.45);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.1);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 1.15);
+        } catch (e) {}
+      },
+
+      updateUI() {
+        const iconOff = document.getElementById('sound-icon-off');
+        const iconOn = document.getElementById('sound-icon-on');
+        const label = document.getElementById('sound-label');
+        if (this.isPlaying) {
+          iconOff.classList.add('hidden');
+          iconOn.classList.remove('hidden');
+          label.textContent = 'Sound On';
+        } else {
+          iconOff.classList.remove('hidden');
+          iconOn.classList.add('hidden');
+          label.textContent = 'Sound Off';
+        }
+      }
+    };
+
+    /**
+     * =========================================================================
+     * 4. SCENE 1: THREE.JS 3D GRAND ENTRANCE BOUTIQUE DOORS
+     * =========================================================================
+     */
+    let entranceSceneObj = null;
+
+    function initEntrance3D() {
+      const container = document.getElementById('entrance-canvas-container');
+      if (!container || typeof THREE === 'undefined') return;
+
+      const scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(0x0b0908, 0.045);
+
+      const camera = new THREE.PerspectiveCamera(42, container.clientWidth / container.clientHeight, 0.1, 100);
+      camera.position.set(0, 0.2, 7.6);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.25;
+      container.innerHTML = '';
+      container.appendChild(renderer.domElement);
+
+      // Lighting: Exterior cool architectural wash + Warm Golden Interior Salon Light
+      const ambientLight = new THREE.AmbientLight(0x3a2e25, 1.1);
+      scene.add(ambientLight);
+
+      const frontKeyLight = new THREE.SpotLight(0xffe7ba, 2.2);
+      frontKeyLight.position.set(0, 6.5, 7);
+      frontKeyLight.angle = Math.PI / 4;
+      frontKeyLight.penumbra = 0.7;
+      scene.add(frontKeyLight);
+
+      // Interior warm golden light that floods outward as doors swing open
+      const interiorGlowLight = new THREE.PointLight(0xffb84d, 3.2, 16);
+      interiorGlowLight.position.set(0, 0.4, -1.8);
+      scene.add(interiorGlowLight);
+
+      // Architectural Portal Surround (Obsidian Marble Frame + Brass Trim)
+      const portalGroup = new THREE.Group();
+      scene.add(portalGroup);
+
+      const stoneMat = new THREE.MeshStandardMaterial({
+        color: 0x120e0c,
+        roughness: 0.35,
+        metalness: 0.25
+      });
+
+      const brassMat = new THREE.MeshStandardMaterial({
+        color: 0xd4af37,
+        roughness: 0.24,
+        metalness: 0.88
+      });
+
+      const doorWoodVelvetMat = new THREE.MeshStandardMaterial({
+        color: 0x1c1410,
+        roughness: 0.48,
+        metalness: 0.18
+      });
+
+      // Left, Right, and Top Architectural Pillars
+      const leftPillar = new THREE.Mesh(new THREE.BoxGeometry(1.4, 6.2, 0.9), stoneMat);
+      leftPillar.position.set(-2.55, 0, 0);
+      portalGroup.add(leftPillar);
+
+      const rightPillar = new THREE.Mesh(new THREE.BoxGeometry(1.4, 6.2, 0.9), stoneMat);
+      rightPillar.position.set(2.55, 0, 0);
+      portalGroup.add(rightPillar);
+
+      const topLintel = new THREE.Mesh(new THREE.BoxGeometry(6.5, 1.1, 1.0), stoneMat);
+      topLintel.position.set(0, 3.25, 0.05);
+      portalGroup.add(topLintel);
+
+      // Brass Architectural Inner Frame
+      const brassHeader = new THREE.Mesh(new THREE.BoxGeometry(3.84, 0.08, 0.55), brassMat);
+      brassHeader.position.set(0, 2.68, 0.22);
+      portalGroup.add(brassHeader);
+
+      // Warm Golden Interior Sanctuary Backdrop (Visible when doors open)
+      const sanctuaryPlane = new THREE.Mesh(
+        new THREE.PlaneGeometry(4.4, 5.6),
+        new THREE.MeshBasicMaterial({ color: 0xffcf75 })
+      );
+      sanctuaryPlane.position.set(0, 0, -2.6);
+      scene.add(sanctuaryPlane);
+
+      // Interior Architectural Chandelier Silhouette Rings
+      const chandelierGroup = new THREE.Group();
+      chandelierGroup.position.set(0, 1.4, -1.6);
+      const ring1 = new THREE.Mesh(new THREE.TorusGeometry(0.65, 0.025, 12, 48), brassMat);
+      ring1.rotation.x = Math.PI / 2;
+      const ring2 = new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.02, 12, 48), brassMat);
+      ring2.rotation.x = Math.PI / 2;
+      ring2.position.y = -0.35;
+      chandelierGroup.add(ring1, ring2);
+      scene.add(chandelierGroup);
+
+      // Helper to build a detailed boutique door leaf pivoted at its outer hinge
+      function createBoutiqueDoor(isLeft) {
+        const pivot = new THREE.Group();
+        const doorWidth = 1.82;
+        const doorHeight = 5.2;
+        const doorDepth = 0.16;
+
+        pivot.position.set(isLeft ? -1.84 : 1.84, -0.05, 0.12);
+
+        const offsetX = isLeft ? doorWidth / 2 : -doorWidth / 2;
+
+        // Main Sculpted Door Panel
+        const leaf = new THREE.Mesh(
+          new THREE.BoxGeometry(doorWidth, doorHeight, doorDepth),
+          doorWoodVelvetMat
+        );
+        leaf.position.set(offsetX, 0, 0);
+        pivot.add(leaf);
+
+        // Outer & Inner Brass Moldings
+        const frameTop = new THREE.Mesh(new THREE.BoxGeometry(doorWidth - 0.28, 0.04, 0.19), brassMat);
+        frameTop.position.set(offsetX, 2.25, 0);
+        const frameBottom = new THREE.Mesh(new THREE.BoxGeometry(doorWidth - 0.28, 0.04, 0.19), brassMat);
+        frameBottom.position.set(offsetX, -2.25, 0);
+        const frameOuter = new THREE.Mesh(new THREE.BoxGeometry(0.04, 4.54, 0.19), brassMat);
+        frameOuter.position.set(offsetX + (isLeft ? -0.75 : 0.75), 0, 0);
+        const frameInner = new THREE.Mesh(new THREE.BoxGeometry(0.04, 4.54, 0.19), brassMat);
+        frameInner.position.set(offsetX + (isLeft ? 0.75 : -0.75), 0, 0);
+        pivot.add(frameTop, frameBottom, frameOuter, frameInner);
+
+        // Vertical Fluted Ribs for Realistic Wood/Velvet Depth
+        for (let r = -3; r <= 3; r++) {
+          const rib = new THREE.Mesh(
+            new THREE.BoxGeometry(0.05, 4.2, 0.18),
+            new THREE.MeshStandardMaterial({ color: 0x241914, roughness: 0.42, metalness: 0.2 })
+          );
+          rib.position.set(offsetX + r * 0.18, 0, 0.01);
+          pivot.add(rib);
+        }
+
+        // Tall Sculpted Brass Pull Handle near center seam
+        const handleX = offsetX + (isLeft ? 0.68 : -0.68);
+        const handleBar = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 1.35, 16), brassMat);
+        handleBar.position.set(handleX, -0.05, 0.18);
+        const handleTopMount = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, 0.14), brassMat);
+        handleTopMount.position.set(handleX, 0.52, 0.11);
+        const handleBotMount = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, 0.14), brassMat);
+        handleBotMount.position.set(handleX, -0.62, 0.11);
+        pivot.add(handleBar, handleTopMount, handleBotMount);
+
+        return pivot;
+      }
+
+      const leftDoorPivot = createBoutiqueDoor(true);
+      const rightDoorPivot = createBoutiqueDoor(false);
+      scene.add(leftDoorPivot, rightDoorPivot);
+
+      // Floating Golden Dust Motes in Threshold Light
+      const particleCount = 90;
+      const particleGeo = new THREE.BufferGeometry();
+      const positions = new Float32Array(particleCount * 3);
+      for (let i = 0; i < particleCount * 3; i += 3) {
+        positions[i] = (Math.random() - 0.5) * 6.5;
+        positions[i + 1] = (Math.random() - 0.5) * 5.2;
+        positions[i + 2] = (Math.random() - 0.2) * 5.5;
+      }
+      particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      const particleMat = new THREE.PointsMaterial({
+        color: 0xe6c875,
+        size: 0.045,
+        transparent: true,
+        opacity: 0.65
+      });
+      const dustParticles = new THREE.Points(particleGeo, particleMat);
+      scene.add(dustParticles);
+
+      // Subtle Mouse Parallax on Camera
+      let targetMouseX = 0;
+      let targetMouseY = 0;
+      container.addEventListener('mousemove', (e) => {
+        const rect = container.getBoundingClientRect();
+        targetMouseX = ((e.clientX - rect.left) / rect.width - 0.5) * 0.45;
+        targetMouseY = ((e.clientY - rect.top) / rect.height - 0.5) * -0.25;
+      });
+
+      // Clicking directly on the 3D doors toggles opening
+      container.addEventListener('click', () => {
+        if (!AppState.doorsOpen) {
+          openBoutiqueDoors(true);
+        }
+      });
+
+      // Animation Loop
+      let clock = new THREE.Clock();
+      function animateEntrance() {
+        requestAnimationFrame(animateEntrance);
+        const elapsed = clock.getElapsedTime();
+
+        dustParticles.rotation.y = elapsed * 0.035;
+        dustParticles.position.y = Math.sin(elapsed * 0.5) * 0.12;
+        chandelierGroup.rotation.y = elapsed * 0.22;
+
+        // Smooth camera parallax
+        camera.position.x += (targetMouseX - camera.position.x) * 0.05;
+        camera.position.y += (0.2 + targetMouseY - camera.position.y) * 0.05;
+        camera.lookAt(0, 0.15, 0);
+
+        renderer.render(scene, camera);
+      }
+      animateEntrance();
+
+      // Responsive Resize
+      window.addEventListener('resize', () => {
+        if (!container) return;
+        camera.aspect = container.clientWidth / container.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(container.clientWidth, container.clientHeight);
+      });
+
+      entranceSceneObj = {
+        camera,
+        leftDoorPivot,
+        rightDoorPivot,
+        interiorGlowLight
+      };
+    }
+
+    function openBoutiqueDoors(autoScrollToShowroom = false) {
+      if (!entranceSceneObj) return;
+      AppState.doorsOpen = true;
+      AtelierAudio.playChime(440);
+
+      const { camera, leftDoorPivot, rightDoorPivot, interiorGlowLight } = entranceSceneObj;
+
+      if (typeof gsap !== 'undefined') {
+        gsap.to(leftDoorPivot.rotation, { y: -1.85, duration: 1.7, ease: 'power3.inOut' });
+        gsap.to(rightDoorPivot.rotation, { y: 1.85, duration: 1.7, ease: 'power3.inOut' });
+        gsap.to(interiorGlowLight, { intensity: 6.5, duration: 1.5 });
+        gsap.to(camera.position, {
+          z: 4.1,
+          duration: 1.9,
+          ease: 'power2.inOut',
+          onComplete: () => {
+            if (autoScrollToShowroom) {
+              const showroom = document.getElementById('showroom-scene');
+              if (showroom) showroom.scrollIntoView({ behavior: 'smooth' });
+            }
+          }
+        });
+      } else {
+        leftDoorPivot.rotation.y = -1.85;
+        rightDoorPivot.rotation.y = 1.85;
+        camera.position.z = 4.1;
+      }
+
+      const closeBtn = document.getElementById('toggle-door-state-btn');
+      const enterBtn = document.getElementById('enter-boutique-btn');
+      if (closeBtn) closeBtn.classList.remove('hidden');
+      if (enterBtn) enterBtn.querySelector('span span').textContent = 'Enter Showroom Salon';
+    }
+
+    function closeBoutiqueDoors() {
+      if (!entranceSceneObj) return;
+      AppState.doorsOpen = false;
+      AtelierAudio.playChime(329.63);
+
+      const { camera, leftDoorPivot, rightDoorPivot, interiorGlowLight } = entranceSceneObj;
+      if (typeof gsap !== 'undefined') {
+        gsap.to(leftDoorPivot.rotation, { y: 0, duration: 1.4, ease: 'power3.inOut' });
+        gsap.to(rightDoorPivot.rotation, { y: 0, duration: 1.4, ease: 'power3.inOut' });
+        gsap.to(interiorGlowLight, { intensity: 3.2, duration: 1.2 });
+        gsap.to(camera.position, { z: 7.6, duration: 1.5, ease: 'power2.inOut' });
+      } else {
+        leftDoorPivot.rotation.y = 0;
+        rightDoorPivot.rotation.y = 0;
+        camera.position.z = 7.6;
+      }
+
+      const closeBtn = document.getElementById('toggle-door-state-btn');
+      const enterBtn = document.getElementById('enter-boutique-btn');
+      if (closeBtn) closeBtn.classList.add('hidden');
+      if (enterBtn) enterBtn.querySelector('span span').textContent = 'Open Boutique Doors';
+    }
+
+    /**
+     * =========================================================================
+     * 5. SCENE 2: INTERACTIVE 3D-PERSPECTIVE ARCHITECTURAL WARDROBES
+     * =========================================================================
+     */
+    function renderWardrobes() {
+      const grid = document.getElementById('wardrobes-grid');
+      const pills = document.getElementById('wardrobe-quick-pills');
+      if (!grid || !pills) return;
+
+      grid.innerHTML = '';
+      pills.innerHTML = '';
+
+      BOUTIQUE_CONFIG.collections.forEach((collection, index) => {
+        // Quick Filter Pill
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        pill.className = 'px-3.5 py-2 border border-champagne/25 hover:border-champagne text-[10px] uppercase tracking-[0.2em] text-ivory hover:text-champagne transition-colors';
+        pill.textContent = collection.title;
+        pill.addEventListener('click', () => {
+          const card = document.getElementById(`wardrobe-${collection.id}`);
+          if (card) {
+            card.classList.add('is-open');
+            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            AtelierAudio.playChime(523.25 + index * 40);
+          }
+        });
+        pills.appendChild(pill);
+
+        // Architectural Wardrobe Cabinet
+        const wrapper = document.createElement('div');
+        wrapper.className = 'wardrobe-stage reveal-on-scroll';
+
+        const hangersHTML = collection.items.map(item => `
+          <div class="hanger-item group relative flex flex-col items-center cursor-pointer" data-product-id="${item.id}">
+            <!-- Sculpted Brass Hanger Hook & Shoulder Bar -->
+            <div class="w-4 h-3 border-t-2 border-l-2 border-champagne rounded-t-full -mb-0.5"></div>
+            <div class="w-16 sm:w-20 h-2 border-t border-champagne/80 rounded-t-lg mb-1"></div>
+
+            <!-- Hanging Garment Card -->
+            <div class="relative w-full aspect-[3/4] overflow-hidden border border-champagne/30 bg-obsidian shadow-xl">
+              <img src="${item.image}"
+                onerror="this.src='https://placehold.co/400x540/1E1713/D4AF37?text=${encodeURIComponent(item.name)}'"
+                alt="${item.name}"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian/95 via-obsidian/20 to-transparent opacity-90 group-hover:opacity-100 transition-opacity"></div>
+
+              <!-- Hover / Tap Overlay Info -->
+              <div class="absolute inset-x-0 bottom-0 p-2.5 text-left">
+                <p class="font-serif text-sm sm:text-base text-ivory leading-tight line-clamp-2">${item.name}</p>
+                <p class="text-[11px] text-champagne font-medium mt-0.5">${item.price}</p>
+                <span class="inline-block mt-1.5 text-[9px] uppercase tracking-[0.2em] text-ivory/90 border-b border-champagne/60 pb-0.5">
+                  Inspect Piece &rarr;
+                </span>
+              </div>
+            </div>
+          </div>
+        `).join('');
+
+        wrapper.innerHTML = `
+          <article id="wardrobe-${collection.id}" class="wardrobe-cabinet h-[490px] sm:h-[520px] flex flex-col justify-between overflow-hidden select-none">
+            <!-- Top Cornice Plaque -->
+            <div class="relative z-30 px-5 py-3.5 bg-obsidian/95 border-b border-champagne/30 flex items-center justify-between">
+              <div>
+                <span class="text-[9px] uppercase tracking-[0.28em] text-champagne block">${collection.doorPlaque}</span>
+                <h3 class="font-serif text-2xl text-ivory tracking-wide">${collection.title}</h3>
+              </div>
+              <button type="button" class="wardrobe-toggle-btn px-3 py-1.5 border border-champagne/40 text-[9px] uppercase tracking-[0.22em] text-champagne hover:bg-champagne hover:text-obsidian transition-colors">
+                Open Doors
+              </button>
+            </div>
+
+            <!-- Interior Illuminated Garment Rail Chamber -->
+            <div class="wardrobe-interior relative flex-1 p-5 flex flex-col justify-between overflow-hidden">
+              <!-- Horizontal Brass Garment Hanging Rod -->
+              <div class="absolute top-6 left-4 right-4 h-[3px] bg-gradient-to-r from-bronze via-champagne to-bronze shadow-[0_2px_10px_rgba(212,175,55,0.5)] z-0"></div>
+
+              <!-- Hanging Couture Pieces -->
+              <div class="relative z-10 grid ${collection.items.length >= 3 ? 'grid-cols-3' : 'grid-cols-2'} gap-3 pt-2 my-auto">
+                ${hangersHTML}
+              </div>
+
+              <!-- Interior Floor Bar with Close Wardrobe Control -->
+              <div class="relative z-10 pt-3 border-t border-champagne/20 flex items-center justify-between text-[10px] uppercase tracking-[0.2em]">
+                <span class="text-stonewarm">${collection.items.length} Couture Pieces</span>
+                <button type="button" class="wardrobe-close-inner-btn text-champagne hover:underline">
+                  Close Wardrobe &times;
+                </button>
+              </div>
+            </div>
+
+            <!-- Physical Left & Right 3D Hinged Wardrobe Doors -->
+            <div class="wardrobe-door-left cursor-pointer flex items-center justify-end pr-3" title="Click to open ${collection.title} wardrobe">
+              <div class="door-inlay"></div>
+              <div class="w-1.5 h-16 bg-gradient-to-b from-bronze via-champagne to-bronze rounded-full shadow-lg"></div>
+            </div>
+
+            <div class="wardrobe-door-right cursor-pointer flex items-center justify-start pl-3" title="Click to open ${collection.title} wardrobe">
+              <div class="door-inlay"></div>
+              <div class="w-1.5 h-16 bg-gradient-to-b from-bronze via-champagne to-bronze rounded-full shadow-lg"></div>
+            </div>
+
+            <!-- Center Door Crest Overlay (Visible when doors are closed) -->
+            <div class="wardrobe-closed-crest pointer-events-none absolute inset-0 top-14 z-20 flex flex-col items-center justify-center text-center px-6 transition-opacity duration-500">
+              <div class="px-5 py-3 bg-obsidian/90 border border-champagne/50 backdrop-blur-sm shadow-2xl">
+                <span class="text-[9px] uppercase tracking-[0.3em] text-champagne block mb-1">${collection.subtitle}</span>
+                <span class="font-serif italic text-lg text-ivory">Tap Doors to Reveal Collection</span>
+              </div>
+            </div>
+          </article>
+        `;
+
+        grid.appendChild(wrapper);
+
+        // Attach Wardrobe Open/Close Interactions
+        const cabinet = wrapper.querySelector('.wardrobe-cabinet');
+        const toggleBtn = wrapper.querySelector('.wardrobe-toggle-btn');
+        const closeInnerBtn = wrapper.querySelector('.wardrobe-close-inner-btn');
+        const doorLeft = wrapper.querySelector('.wardrobe-door-left');
+        const doorRight = wrapper.querySelector('.wardrobe-door-right');
+        const crest = wrapper.querySelector('.wardrobe-closed-crest');
+
+        const setWardrobeState = (open) => {
+          if (open) {
+            cabinet.classList.add('is-open');
+            toggleBtn.textContent = 'Close Wardrobe';
+            crest.classList.add('opacity-0');
+            AtelierAudio.playChime(587.33);
+          } else {
+            cabinet.classList.remove('is-open');
+            toggleBtn.textContent = 'Open Doors';
+            crest.classList.remove('opacity-0');
+          }
+        };
+
+        toggleBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setWardrobeState(!cabinet.classList.contains('is-open'));
+        });
+
+        closeInnerBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setWardrobeState(false);
+        });
+
+        doorLeft.addEventListener('click', () => setWardrobeState(true));
+        doorRight.addEventListener('click', () => setWardrobeState(true));
+
+        // Clicking a hanging garment opens the Editorial Product Atelier Modal
+        wrapper.querySelectorAll('.hanger-item').forEach(hanger => {
+          hanger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const prodId = hanger.getAttribute('data-product-id');
+            openProductModal(prodId);
+          });
+        });
+      });
+    }
+
+    /**
+     * =========================================================================
+     * 6. EDITORIAL PRODUCT DETAIL MODAL + WISHLIST & CHANGING ROOM ACTIONS
+     * =========================================================================
+     */
+    function openProductModal(productId) {
+      const product = getProductById(productId);
+      if (!product) return;
+
+      AppState.modalProduct = product;
+      AppState.selectedSize = product.sizes[0];
+      AppState.selectedColor = product.colors[0];
+
+      // Track in Recently Viewed
+      AppState.recentlyViewed = [product.id, ...AppState.recentlyViewed.filter(id => id !== product.id)].slice(0, 8);
+      savePersistedState();
+      renderChangingRoom();
+
+      // Populate Modal UI
+      const modal = document.getElementById('product-detail-modal');
+      const img = document.getElementById('modal-product-img');
+      img.src = product.image;
+      img.onerror = () => { img.src = `https://placehold.co/600x800/15110E/D4AF37?text=${encodeURIComponent(product.name)}`; };
+      img.alt = product.name;
+
+      document.getElementById('modal-product-collection').textContent = product.collectionTitle;
+      document.getElementById('modal-product-code').textContent = `ATELIER ARCHIVE · ${product.code}`;
+      document.getElementById('modal-product-name').textContent = product.name;
+      document.getElementById('modal-product-price').textContent = product.price;
+      document.getElementById('modal-product-desc').textContent = product.description;
+      document.getElementById('modal-product-fabric').textContent = product.fabric;
+
+      // Render Size Pills
+      const sizesEl = document.getElementById('modal-product-sizes');
+      sizesEl.innerHTML = product.sizes.map((sz, i) => `
+        <button type="button" data-size="${sz}"
+          class="size-choice-btn px-3.5 py-1.5 text-xs border ${i === 0 ? 'border-champagne bg-champagne text-obsidian font-medium' : 'border-champagne/30 text-ivory hover:border-champagne'} transition-colors">
+          ${sz}
+        </button>
+      `).join('');
+
+      sizesEl.querySelectorAll('.size-choice-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          AppState.selectedSize = btn.getAttribute('data-size');
+          sizesEl.querySelectorAll('.size-choice-btn').forEach(b => {
+            b.className = 'size-choice-btn px-3.5 py-1.5 text-xs border border-champagne/30 text-ivory hover:border-champagne transition-colors';
+          });
+          btn.className = 'size-choice-btn px-3.5 py-1.5 text-xs border border-champagne bg-champagne text-obsidian font-medium transition-colors';
+        });
+      });
+
+      // Render Color Pills
+      const colorsEl = document.getElementById('modal-product-colors');
+      colorsEl.innerHTML = product.colors.map((col, i) => `
+        <button type="button" data-color="${col}"
+          class="color-choice-btn px-3.5 py-1.5 text-xs border ${i === 0 ? 'border-champagne bg-champagne/20 text-champagne' : 'border-champagne/30 text-stonewarm hover:border-champagne'} transition-colors">
+          ${col}
+        </button>
+      `).join('');
+
+      colorsEl.querySelectorAll('.color-choice-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          AppState.selectedColor = btn.getAttribute('data-color');
+          colorsEl.querySelectorAll('.color-choice-btn').forEach(b => {
+            b.className = 'color-choice-btn px-3.5 py-1.5 text-xs border border-champagne/30 text-stonewarm hover:border-champagne transition-colors';
+          });
+          btn.className = 'color-choice-btn px-3.5 py-1.5 text-xs border border-champagne bg-champagne/20 text-champagne transition-colors';
+        });
+      });
+
+      updateModalWishlistButton();
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeProductModal() {
+      const modal = document.getElementById('product-detail-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function updateModalWishlistButton() {
+      if (!AppState.modalProduct) return;
+      const btn = document.getElementById('modal-wishlist-btn');
+      const isSaved = AppState.wishlist.includes(AppState.modalProduct.id);
+      btn.textContent = isSaved ? 'Saved in Wishlist ✓' : 'Save to Wishlist';
+    }
+
+    function toggleWishlist(productId) {
+      const idx = AppState.wishlist.indexOf(productId);
+      if (idx === -1) {
+        AppState.wishlist.push(productId);
+        showToast('Added to Your Atelier Wishlist');
+      } else {
+        AppState.wishlist.splice(idx, 1);
+        showToast('Removed from Wishlist');
+      }
+      savePersistedState();
+      updateCountersAndSync();
+      updateModalWishlistButton();
+      renderWishlistDrawer();
+    }
+
+    function addToFittingRoom(productId, scrollToSuite = false) {
+      if (!AppState.fittingRack.includes(productId)) {
+        AppState.fittingRack.unshift(productId);
+      }
+      AppState.activeProductId = productId;
+      if (!AppState.compareProductIds.includes(productId)) {
+        AppState.compareProductIds = [productId, ...AppState.compareProductIds].slice(0, 2);
+      }
+      savePersistedState();
+      updateCountersAndSync();
+      renderChangingRoom();
+      showToast('Garment Hung in Changing Room Suite');
+
+      if (scrollToSuite) {
+        closeProductModal();
+        const suite = document.getElementById('changing-room-scene');
+        if (suite) suite.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function removeFromFittingRoom(productId) {
+      AppState.fittingRack = AppState.fittingRack.filter(id => id !== productId);
+      AppState.compareProductIds = AppState.compareProductIds.filter(id => id !== productId);
+      if (AppState.activeProductId === productId) {
+        AppState.activeProductId = AppState.fittingRack[0] || null;
+      }
+      savePersistedState();
+      updateCountersAndSync();
+      renderChangingRoom();
+      showToast('Garment Removed from Suite Rail');
+    }
+
+    /**
+     * =========================================================================
+     * 7. SCENE 3: THE CHANGING ROOM RENDERER (SINGLE & COMPARISON MIRROR)
+     * =========================================================================
+     */
+    function renderChangingRoom() {
+      const mirrorStage = document.getElementById('mirror-stage-content');
+      const rackList = document.getElementById('fitting-room-rack-list');
+      const recentStrip = document.getElementById('recently-viewed-strip');
+      if (!mirrorStage || !rackList || !recentStrip) return;
+
+      // 1. Render Side Garment Rail
+      if (AppState.fittingRack.length === 0) {
+        rackList.innerHTML = `
+          <div class="p-6 border border-dashed border-champagne/25 text-center space-y-3">
+            <p class="font-serif italic text-xl text-ivory">Your Suite Rail is Empty</p>
+            <p class="text-xs text-stonewarm">Open any wardrobe above and select “Hang in Changing Room” to curate looks here.</p>
+            <a href="#showroom-scene" class="inline-block mt-2 px-4 py-2 border border-champagne text-[10px] uppercase tracking-[0.22em] text-champagne hover:bg-champagne hover:text-obsidian transition-colors">
+              Explore Wardrobes
+            </a>
+          </div>
+        `;
+      } else {
+        rackList.innerHTML = AppState.fittingRack.map(id => {
+          const item = getProductById(id);
+          if (!item) return '';
+          const isActive = AppState.mirrorMode === 'single'
+            ? AppState.activeProductId === id
+            : AppState.compareProductIds.includes(id);
+
+          return `
+            <div class="p-3 border ${isActive ? 'border-champagne bg-champagne/10' : 'border-champagne/20 bg-obsidian/75'} flex items-center gap-3 transition-colors">
+              <img src="${item.image}"
+                onerror="this.src='https://placehold.co/120x160/15110E/D4AF37?text=LOOK'"
+                alt="${item.name}"
+                class="w-14 h-18 object-cover border border-champagne/30 shrink-0 cursor-pointer"
+                onclick="selectMirrorOutfit('${item.id}')" />
+              <div class="flex-1 min-w-0">
+                <p class="text-[9px] uppercase tracking-[0.2em] text-champagne truncate">${item.collectionTitle}</p>
+                <h4 class="font-serif text-base text-ivory truncate cursor-pointer hover:text-champagne" onclick="selectMirrorOutfit('${item.id}')">${item.name}</h4>
+                <p class="text-xs text-stonewarm">${item.price}</p>
+                <div class="flex items-center gap-3 mt-1.5">
+                  <button type="button" onclick="selectMirrorOutfit('${item.id}')" class="text-[9px] uppercase tracking-[0.18em] text-champagne hover:underline">
+                    ${isActive ? 'In Mirror' : 'View in Mirror'}
+                  </button>
+                  <button type="button" onclick="toggleWishlist('${item.id}')" class="text-[9px] uppercase tracking-[0.18em] text-stonewarm hover:text-ivory">
+                    ${AppState.wishlist.includes(item.id) ? 'Saved ✓' : 'Wishlist'}
+                  </button>
+                </div>
+              </div>
+              <button type="button" onclick="removeFromFittingRoom('${item.id}')" aria-label="Remove from suite"
+                class="text-stonewarm hover:text-champagne px-1.5 text-base">&times;</button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // 2. Render Mirror Stage (Single Silhouette OR Two-Look Comparison)
+      if (AppState.fittingRack.length === 0) {
+        mirrorStage.innerHTML = `
+          <div class="text-center max-w-md py-12 space-y-3">
+            <span class="font-serif italic text-3xl text-ivory/80 block">Awaiting Your Selection</span>
+            <p class="text-xs text-stonewarm leading-relaxed">
+              Select garments from the Couture Wardrobes to inspect their drape, textile provenance, and side-by-side silhouette comparison inside this mirror.
+            </p>
+          </div>
+        `;
+      } else if (AppState.mirrorMode === 'single') {
+        const current = getProductById(AppState.activeProductId) || getProductById(AppState.fittingRack[0]);
+        mirrorStage.innerHTML = `
+          <div class="w-full grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-6 relative aspect-[3/4] max-h-[410px] mx-auto overflow-hidden border border-champagne/40 shadow-2xl">
+              <img src="${current.image}"
+                onerror="this.src='https://placehold.co/500x680/15110E/D4AF37?text=ATELIER+LOOK'"
+                alt="${current.name}"
+                class="w-full h-full object-cover" />
+              <div class="absolute top-3 left-3 px-2.5 py-1 bg-obsidian/85 border border-champagne/40 text-[9px] uppercase tracking-[0.22em] text-champagne">
+                Mirror Reflection · ${current.code}
+              </div>
+            </div>
+            <div class="md:col-span-6 space-y-4 text-left">
+              <span class="text-[10px] uppercase tracking-[0.28em] text-champagne block">${current.collectionTitle}</span>
+              <h3 class="font-serif text-3xl text-ivory font-light leading-tight">${current.name}</h3>
+              <p class="font-serif text-2xl text-champagne">${current.price}</p>
+              <p class="text-xs text-stonewarm leading-relaxed">${current.description}</p>
+              <div class="p-3 bg-obsidian/70 border border-champagne/20 space-y-1">
+                <p class="text-[10px] uppercase tracking-[0.2em] text-champagne">Composition</p>
+                <p class="text-xs text-ivory">${current.fabric}</p>
+              </div>
+              <div class="flex flex-wrap gap-2 pt-2">
+                <button type="button" onclick="openProductModal('${current.id}')"
+                  class="px-4 py-2 border border-champagne/50 text-[10px] uppercase tracking-[0.2em] text-ivory hover:border-champagne hover:text-champagne transition-colors">
+                  Select Size &amp; Color
+                </button>
+                <button type="button" onclick="toggleWishlist('${current.id}')"
+                  class="px-4 py-2 border border-champagne/30 text-[10px] uppercase tracking-[0.2em] text-champagne hover:bg-champagne/15 transition-colors">
+                  ${AppState.wishlist.includes(current.id) ? 'Saved in Wishlist ✓' : 'Save Favorite'}
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        // Side-by-Side Comparison Mode
+        const ids = AppState.compareProductIds.length >= 2
+          ? AppState.compareProductIds.slice(0, 2)
+          : AppState.fittingRack.slice(0, 2);
+
+        if (ids.length < 2) {
+          const single = getProductById(ids[0]);
+          mirrorStage.innerHTML = `
+            <div class="text-center max-w-md py-10 space-y-3">
+              <p class="font-serif text-2xl text-ivory">Add One More Piece to Compare Side-by-Side</p>
+              <p class="text-xs text-stonewarm">Currently holding <span class="text-champagne">${single.name}</span>. Hang a second look from any wardrobe to compare silhouettes.</p>
+              <a href="#showroom-scene" class="inline-block mt-2 px-5 py-2.5 border border-champagne text-[10px] uppercase tracking-[0.22em] text-champagne">
+                Browse Another Wardrobe
+              </a>
+            </div>
+          `;
+        } else {
+          const [p1, p2] = ids.map(getProductById);
+          mirrorStage.innerHTML = `
+            <div class="w-full grid grid-cols-1 sm:grid-cols-2 gap-5">
+              ${[p1, p2].map((p, idx) => `
+                <div class="bg-obsidian/80 border border-champagne/30 p-3.5 flex flex-col justify-between">
+                  <div>
+                    <div class="relative aspect-[3/4] max-h-[270px] overflow-hidden mb-3 border border-champagne/20">
+                      <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover" />
+                      <span class="absolute top-2 left-2 px-2 py-0.5 bg-obsidian/90 text-[9px] uppercase tracking-[0.22em] text-champagne">
+                        Panel 0${idx + 1}
+                      </span>
+                    </div>
+                    <p class="text-[9px] uppercase tracking-[0.2em] text-champagne">${p.collectionTitle}</p>
+                    <h4 class="font-serif text-xl text-ivory leading-snug mt-0.5">${p.name}</h4>
+                    <p class="text-sm text-champagne font-medium mt-1">${p.price}</p>
+                    <p class="text-[11px] text-stonewarm mt-2 line-clamp-2">${p.fabric}</p>
+                  </div>
+                  <div class="pt-3 mt-3 border-t border-champagne/15 flex items-center justify-between">
+                    <button type="button" onclick="openProductModal('${p.id}')" class="text-[9px] uppercase tracking-[0.2em] text-ivory hover:text-champagne">
+                      Details &rarr;
+                    </button>
+                    <button type="button" onclick="toggleWishlist('${p.id}')" class="text-[9px] uppercase tracking-[0.2em] text-champagne">
+                      ${AppState.wishlist.includes(p.id) ? 'Saved ✓' : '+ Wishlist'}
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        }
+      }
+
+      // 3. Render Recently Explored Thumbnails
+      recentStrip.innerHTML = AppState.recentlyViewed.map(id => {
+        const item = getProductById(id);
+        if (!item) return '';
+        return `
+          <button type="button" onclick="addToFittingRoom('${item.id}', false)" title="Hang ${item.name} in Suite"
+            class="relative w-12 h-16 shrink-0 border border-champagne/30 hover:border-champagne overflow-hidden group">
+            <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-110 transition-transform" />
+          </button>
+        `;
+      }).join('');
+    }
+
+    window.selectMirrorOutfit = function(productId) {
+      AppState.activeProductId = productId;
+      if (!AppState.compareProductIds.includes(productId)) {
+        AppState.compareProductIds = [productId, ...AppState.compareProductIds].slice(0, 2);
+      }
+      renderChangingRoom();
+    };
+
+    /**
+     * =========================================================================
+     * 8. WISHLIST DRAWER & COUNTERS SYNCHRONIZATION
+     * =========================================================================
+     */
+    function renderWishlistDrawer() {
+      const container = document.getElementById('wishlist-items-container');
+      if (!container) return;
+
+      if (AppState.wishlist.length === 0) {
+        container.innerHTML = `
+          <div class="py-12 text-center space-y-3 border border-dashed border-champagne/20 p-6">
+            <p class="font-serif italic text-2xl text-ivory">No Saved Pieces Yet</p>
+            <p class="text-xs text-stonewarm">Save your favorite silhouettes while exploring the salon wardrobes.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = AppState.wishlist.map(id => {
+        const item = getProductById(id);
+        if (!item) return '';
+        return `
+          <div class="p-3.5 bg-obsidian/80 border border-champagne/25 flex items-center gap-3.5">
+            <img src="${item.image}" alt="${item.name}" class="w-16 h-20 object-cover border border-champagne/30 shrink-0" />
+            <div class="flex-1 min-w-0">
+              <span class="text-[9px] uppercase tracking-[0.2em] text-champagne block">${item.collectionTitle}</span>
+              <h4 class="font-serif text-lg text-ivory truncate">${item.name}</h4>
+              <p class="text-xs text-stonewarm">${item.price}</p>
+              <div class="flex items-center gap-3 mt-2">
+                <button type="button" onclick="addToFittingRoom('${item.id}', true); closeWishlistDrawer();"
+                  class="text-[9px] uppercase tracking-[0.2em] text-champagne hover:underline">
+                  Try in Suite &rarr;
+                </button>
+                <button type="button" onclick="toggleWishlist('${item.id}')"
+                  class="text-[9px] uppercase tracking-[0.2em] text-stonewarm hover:text-ivory">
+                  Remove
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function closeWishlistDrawer() {
+      const drawer = document.getElementById('wishlist-drawer-overlay');
+      drawer.classList.add('hidden');
+      drawer.classList.remove('flex');
+    }
+
+    function updateCountersAndSync() {
+      document.getElementById('nav-wishlist-count').textContent = AppState.wishlist.length;
+      document.getElementById('nav-rack-count').textContent = AppState.fittingRack.length;
+
+      // Sync selected outfits into the Vintage Telephone Booking Form
+      const outfitsInput = document.getElementById('booking-outfits');
+      if (outfitsInput) {
+        const names = AppState.fittingRack
+          .map(id => getProductById(id))
+          .filter(Boolean)
+          .map(p => `${p.name} (${p.code})`);
+        outfitsInput.value = names.join(', ');
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 9. SCENE 5: THREE.JS VINTAGE ROTARY & BRASS TELEPHONE CONCIERGE
+     * =========================================================================
+     */
+    let phoneSceneObj = null;
+
+    function initVintagePhone3D() {
+      const container = document.getElementById('phone-canvas-container');
+      if (!container || typeof THREE === 'undefined') return;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(40, container.clientWidth / container.clientHeight, 0.1, 100);
+      camera.position.set(0, 2.3, 5.2);
+      camera.lookAt(0, 0.4, 0);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.3;
+      container.innerHTML = '';
+      container.appendChild(renderer.domElement);
+
+      // Warm Spotlight on Marble Reception Counter
+      scene.add(new THREE.AmbientLight(0x4a3b2c, 1.2));
+      const spot = new THREE.SpotLight(0xffe2a8, 2.6);
+      spot.position.set(2.5, 6, 4);
+      spot.angle = Math.PI / 4;
+      spot.penumbra = 0.6;
+      scene.add(spot);
+
+      const rimLight = new THREE.PointLight(0xd4af37, 1.5, 10);
+      rimLight.position.set(-2.5, 2.2, -2);
+      scene.add(rimLight);
+
+      // Dark Marble & Brass Reception Counter Pedestal
+      const marbleMat = new THREE.MeshStandardMaterial({ color: 0x14100e, roughness: 0.25, metalness: 0.3 });
+      const brassMat = new THREE.MeshStandardMaterial({ color: 0xd4af37, roughness: 0.22, metalness: 0.9 });
+      const bakeliteMat = new THREE.MeshStandardMaterial({ color: 0x1b120e, roughness: 0.3, metalness: 0.15 });
+
+      const counterTop = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.3, 0.22, 48), marbleMat);
+      counterTop.position.y = -0.55;
+      const counterRim = new THREE.Mesh(new THREE.TorusGeometry(2.22, 0.03, 12, 64), brassMat);
+      counterRim.rotation.x = Math.PI / 2;
+      counterRim.position.y = -0.45;
+      scene.add(counterTop, counterRim);
+
+      // Vintage Rotary Telephone Assembly
+      const phoneGroup = new THREE.Group();
+      scene.add(phoneGroup);
+
+      // Sculpted Base Plinth
+      const baseBottom = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.12, 0.24, 36), brassMat);
+      baseBottom.position.y = -0.32;
+      const baseBody = new THREE.Mesh(new THREE.CylinderGeometry(0.72, 0.96, 0.56, 36), bakeliteMat);
+      baseBody.position.y = 0.06;
+      phoneGroup.add(baseBottom, baseBody);
+
+      // Angled Front Rotary Dial
+      const dialGroup = new THREE.Group();
+      dialGroup.position.set(0, 0.12, 0.76);
+      dialGroup.rotation.x = -0.52;
+
+      const dialPlate = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.44, 0.06, 32), brassMat);
+      dialPlate.rotation.x = Math.PI / 2;
+      const dialCenter = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.08, 24), bakeliteMat);
+      dialCenter.rotation.x = Math.PI / 2;
+      dialGroup.add(dialPlate, dialCenter);
+
+      // 10 Rotary Finger Holes
+      for (let i = 0; i < 10; i++) {
+        const angle = (i / 10) * Math.PI * 1.65 + 0.4;
+        const hole = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.038, 0.075, 16), bakeliteMat);
+        hole.rotation.x = Math.PI / 2;
+        hole.position.set(Math.cos(angle) * 0.29, Math.sin(angle) * 0.29, 0.01);
+        dialGroup.add(hole);
+      }
+      phoneGroup.add(dialGroup);
+
+      // Brass Cradle Forks
+      const cradleStem = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, 0.35, 20), brassMat);
+      cradleStem.position.set(0, 0.46, -0.05);
+      const forkLeft = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.24, 0.22), brassMat);
+      forkLeft.position.set(-0.32, 0.64, -0.05);
+      const forkRight = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.24, 0.22), brassMat);
+      forkRight.position.set(0.32, 0.64, -0.05);
+      phoneGroup.add(cradleStem, forkLeft, forkRight);
+
+      // Classic Handset Receiver Group (Animates upward when tapped!)
+      const handsetGroup = new THREE.Group();
+      handsetGroup.position.set(0, 0.78, -0.05);
+
+      const handleBridge = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 1.45, 20), bakeliteMat);
+      handleBridge.rotation.z = Math.PI / 2;
+      handsetGroup.add(handleBridge);
+
+      const earCup = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.14, 0.24, 24), brassMat);
+      earCup.position.set(-0.74, -0.06, 0);
+      earCup.rotation.z = 0.28;
+
+      const mouthCup = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.14, 0.26, 24), brassMat);
+      mouthCup.position.set(0.74, -0.06, 0);
+      mouthCup.rotation.z = -0.28;
+
+      handsetGroup.add(earCup, mouthCup);
+      phoneGroup.add(handsetGroup);
+
+      // Drag to Inspect Rotation
+      let isDragging = false;
+      let prevX = 0;
+      container.addEventListener('mousedown', (e) => { isDragging = true; prevX = e.clientX; });
+      window.addEventListener('mouseup', () => { isDragging = false; });
+      window.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        const delta = e.clientX - prevX;
+        phoneGroup.rotation.y += delta * 0.01;
+        prevX = e.clientX;
+      });
+
+      // Click / Tap on Telephone Lifts Receiver & Focuses Booking Form
+      container.addEventListener('click', () => {
+        activateVintageTelephone();
+      });
+
+      const clock = new THREE.Clock();
+      function animatePhone() {
+        requestAnimationFrame(animatePhone);
+        const t = clock.getElapsedTime();
+
+        // Subtle periodic ring vibration on handset when resting on cradle
+        if (!AppState.phoneReceiverLifted) {
+          const ringCycle = Math.sin(t * 2.2);
+          if (ringCycle > 0.82) {
+            handsetGroup.rotation.z = Math.sin(t * 48) * 0.045;
+            handsetGroup.position.y = 0.78 + Math.abs(Math.sin(t * 48)) * 0.025;
+          } else {
+            handsetGroup.rotation.z = 0;
+            handsetGroup.position.y = 0.78;
+          }
+          if (!isDragging) {
+            phoneGroup.rotation.y = Math.sin(t * 0.45) * 0.22;
+          }
+        }
+
+        renderer.render(scene, camera);
+      }
+      animatePhone();
+
+      window.addEventListener('resize', () => {
+        if (!container) return;
+        camera.aspect = container.clientWidth / container.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(container.clientWidth, container.clientHeight);
+      });
+
+      phoneSceneObj = { phoneGroup, handsetGroup, dialGroup };
+    }
+
+    function activateVintageTelephone() {
+      AppState.phoneReceiverLifted = true;
+      AtelierAudio.playChime(659.25);
+
+      const pill = document.getElementById('receiver-status-pill');
+      const ctaLabel = document.getElementById('phone-cta-label');
+      if (pill) {
+        pill.textContent = 'Concierge Connected';
+        pill.className = 'px-3 py-1 text-[10px] uppercase tracking-[0.2em] border border-champagne bg-champagne/15 text-champagne';
+      }
+      if (ctaLabel) {
+        ctaLabel.textContent = 'Receiver Lifted · Complete Your Reservation';
+      }
+
+      if (phoneSceneObj && typeof gsap !== 'undefined') {
+        gsap.to(phoneSceneObj.handsetGroup.position, { y: 1.48, z: 0.25, duration: 0.9, ease: 'power3.out' });
+        gsap.to(phoneSceneObj.handsetGroup.rotation, { z: 0.16, x: 0.2, duration: 0.9, ease: 'power3.out' });
+        gsap.to(phoneSceneObj.dialGroup.rotation, { z: Math.PI * 1.4, duration: 1.1, ease: 'power2.inOut' });
+      }
+
+      const nameInput = document.getElementById('booking-name');
+      const card = document.getElementById('booking-panel-card');
+      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => { if (nameInput) nameInput.focus(); }, 500);
+    }
+
+    /**
+     * =========================================================================
+     * 10. BOOKING FORM VALIDATION, HONEST SUBMISSION & WHATSAPP INTEGRATION
+     * =========================================================================
+     */
+    function initBookingConcierge() {
+      const form = document.getElementById('boutique-booking-form');
+      const feedbackBox = document.getElementById('booking-feedback-box');
+      const whatsappBtn = document.getElementById('whatsapp-booking-btn');
+      const dateInput = document.getElementById('booking-date');
+
+      // Set minimum selectable date to today
+      if (dateInput) {
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+      }
+
+      function buildWhatsAppURL(data) {
+        const cleanDigits = (BOUTIQUE_CONFIG.whatsappNumber || '').replace(/\D/g, '');
+        const message = [
+          `Hello ${BOUTIQUE_CONFIG.brandName} Concierge,`,
+          `I would like to request a Private Salon Appointment.`,
+          `• Name: ${data.name || 'Guest'}`,
+          `• Phone: ${data.phone || 'Not provided'}`,
+          `• Preferred Date: ${data.date || 'Flexible'}`,
+          `• Preferred Slot: ${data.time || 'Any available slot'}`,
+          data.outfits ? `• Selected Outfits: ${data.outfits}` : null,
+          data.notes ? `• Notes: ${data.notes}` : null
+        ].filter(Boolean).join('\n');
+
+        return `https://wa.me/${cleanDigits}?text=${encodeURIComponent(message)}`;
+      }
+
+      whatsappBtn.addEventListener('click', () => {
+        const payload = {
+          name: document.getElementById('booking-name').value.trim(),
+          phone: document.getElementById('booking-phone').value.trim(),
+          date: document.getElementById('booking-date').value,
+          time: document.getElementById('booking-time').value,
+          outfits: document.getElementById('booking-outfits').value.trim(),
+          notes: document.getElementById('booking-notes').value.trim()
+        };
+        const waUrl = buildWhatsAppURL(payload);
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      });
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const payload = {
+          boutique: BOUTIQUE_CONFIG.brandName,
+          name: document.getElementById('booking-name').value.trim(),
+          phone: document.getElementById('booking-phone').value.trim(),
+          date: document.getElementById('booking-date').value,
+          time: document.getElementById('booking-time').value,
+          outfits: document.getElementById('booking-outfits').value.trim(),
+          notes: document.getElementById('booking-notes').value.trim(),
+          submittedAt: new Date().toISOString()
+        };
+
+        // Strict Client-Side Validation
+        if (!payload.name || payload.name.length < 2) {
+          showBookingFeedback('error', 'Please enter your full name so our concierge can prepare your suite.');
+          return;
+        }
+        if (!payload.phone || payload.phone.replace(/\D/g, '').length < 7) {
+          showBookingFeedback('error', 'Please enter a valid contact phone or WhatsApp number.');
+          return;
+        }
+        if (!payload.date) {
+          showBookingFeedback('error', 'Please select your preferred appointment date.');
+          return;
+        }
+        if (!payload.time) {
+          showBookingFeedback('error', 'Please select your preferred private salon time slot.');
+          return;
+        }
+
+        const submitBtn = document.getElementById('submit-booking-btn');
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Connecting to Salon...';
+
+        // If a real backend endpoint is configured in BOUTIQUE_CONFIG.bookingEndpoint, POST to it
+        if (BOUTIQUE_CONFIG.bookingEndpoint) {
+          try {
+            const response = await fetch(BOUTIQUE_CONFIG.bookingEndpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            if (!response.ok) throw new Error(`Server responded with ${response.status}`);
+            showBookingFeedback(
+              'success',
+              `Appointment confirmed for ${payload.name} on ${payload.date} (${payload.time}). Our concierge has logged your request.`
+            );
+            AtelierAudio.playChime(783.99);
+          } catch (err) {
+            showBookingFeedback(
+              'error',
+              `We could not reach the configured booking server (${err.message}). Please use the WhatsApp Concierge button below to dispatch your appointment immediately.`
+            );
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Confirm Private Appointment';
+          }
+        } else {
+          // Transparent Dossier Mode when BOUTIQUE_CONFIG.bookingEndpoint is null (never fakes an external server response)
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Confirm Private Appointment';
+          const waUrl = buildWhatsAppURL(payload);
+          feedbackBox.className = 'p-4 border border-champagne bg-obsidian/95 text-ivory text-xs leading-relaxed space-y-2';
+          feedbackBox.innerHTML = `
+            <p class="text-champagne uppercase tracking-[0.2em] font-medium">Appointment Dossier Prepared for ${payload.name}</p>
+            <p class="text-stonewarm">
+              <strong>Date &amp; Slot:</strong> ${payload.date} · ${payload.time}<br/>
+              <strong>Suite Pieces:</strong> ${payload.outfits || 'General Salon Consultation'}
+            </p>
+            <p class="text-[11px] text-stonewarm/90 pt-1 border-t border-white/10">
+              <em>Configuration Notice:</em> No live CRM webhook URL is set in <code class="text-champagne">BOUTIQUE_CONFIG.bookingEndpoint</code> yet. Send this validated reservation directly to the salon via WhatsApp now:
+            </p>
+            <a href="${waUrl}" target="_blank" rel="noopener noreferrer"
+              class="inline-block mt-1 px-4 py-2 bg-champagne text-obsidian font-medium uppercase tracking-[0.2em] text-[10px] hover:bg-goldsoft">
+              Send Reservation on WhatsApp &rarr;
+            </a>
+          `;
+          feedbackBox.classList.remove('hidden');
+          AtelierAudio.playChime(659.25);
+        }
+      });
+
+      function showBookingFeedback(type, msg) {
+        feedbackBox.classList.remove('hidden');
+        if (type === 'error') {
+          feedbackBox.className = 'p-4 border border-red-400/60 bg-red-950/30 text-red-200 text-xs leading-relaxed';
+        } else {
+          feedbackBox.className = 'p-4 border border-champagne bg-champagne/10 text-ivory text-xs leading-relaxed';
+        }
+        feedbackBox.textContent = msg;
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 11. HYDRATE BRAND DETAILS FROM BOUTIQUE_CONFIG & GSAP SCROLL CHOREOGRAPHY
+     * =========================================================================
+     */
+    function applyBoutiqueConfig() {
+      document.title = `${BOUTIQUE_CONFIG.brandName} — ${BOUTIQUE_CONFIG.subTitle}`;
+      document.getElementById('nav-monogram').textContent = BOUTIQUE_CONFIG.monogram;
+      document.getElementById('nav-brand-name').textContent = BOUTIQUE_CONFIG.brandName;
+      document.getElementById('nav-brand-sub').textContent = BOUTIQUE_CONFIG.subTitle;
+      document.getElementById('entrance-flagship-label').textContent = BOUTIQUE_CONFIG.flagshipLocationLabel;
+      document.getElementById('entrance-brand-title').textContent = BOUTIQUE_CONFIG.brandName;
+
+      document.getElementById('footer-brand-name').textContent = BOUTIQUE_CONFIG.brandName;
+      document.getElementById('footer-copyright-brand').textContent = BOUTIQUE_CONFIG.brandName;
+      document.getElementById('footer-tagline').textContent = BOUTIQUE_CONFIG.tagline;
+      document.getElementById('footer-address').textContent = BOUTIQUE_CONFIG.address;
+      document.getElementById('footer-hours').textContent = BOUTIQUE_CONFIG.openingHours;
+
+      const phoneLink = document.getElementById('footer-phone-link');
+      phoneLink.textContent = BOUTIQUE_CONFIG.phone;
+      phoneLink.href = `tel:${BOUTIQUE_CONFIG.phone.replace(/\s+/g, '')}`;
+
+      const socialsContainer = document.getElementById('footer-socials');
+      socialsContainer.innerHTML = BOUTIQUE_CONFIG.socials.map(s => `
+        <a href="${s.url}" target="${s.url.startsWith('http') ? '_blank' : '_self'}" rel="noopener noreferrer"
+          class="text-ivory hover:text-champagne uppercase tracking-[0.2em] text-[10px] border-b border-champagne/30 pb-0.5 transition-colors">
+          ${s.label}
+        </a>
+      `).join('');
+    }
+
+    function initScrollAnimations() {
+      if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      gsap.utils.toArray('.reveal-on-scroll').forEach((el) => {
+        gsap.fromTo(
+          el,
+          { opacity: 0, y: 28 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.95,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 86%',
+              once: true
+            }
+          }
+        );
+      });
+
+      const parallaxImg = document.getElementById('editorial-parallax-img');
+      if (parallaxImg) {
+        gsap.to(parallaxImg, {
+          yPercent: 10,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '#brand-story-scene',
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: true
+          }
+        });
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 12. INITIALIZATION ON WINDOW LOAD
+     * =========================================================================
+     */
+    window.addEventListener('load', () => {
+      applyBoutiqueConfig();
+      loadPersistedState();
+      renderWardrobes();
+      renderChangingRoom();
+      renderWishlistDrawer();
+      updateCountersAndSync();
+      initBookingConcierge();
+
+      // Initialize Three.js 3D Environments
+      initEntrance3D();
+      initVintagePhone3D();
+      initScrollAnimations();
+
+      // Entrance Door Buttons
+      document.getElementById('enter-boutique-btn').addEventListener('click', () => {
+        openBoutiqueDoors(true);
+      });
+
+      document.getElementById('toggle-door-state-btn').addEventListener('click', () => {
+        if (AppState.doorsOpen) {
+          closeBoutiqueDoors();
+        } else {
+          openBoutiqueDoors(false);
+        }
+      });
+
+      // Sound Toggle
+      document.getElementById('sound-toggle-btn').addEventListener('click', () => {
+        AtelierAudio.toggle();
+      });
+
+      // Mobile Navigation Drawer
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileDrawer = document.getElementById('mobile-nav-drawer');
+      mobileBtn.addEventListener('click', () => {
+        mobileDrawer.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => mobileDrawer.classList.add('hidden'));
+      });
+
+      // Close All Wardrobes Button
+      document.getElementById('close-all-wardrobes-btn').addEventListener('click', () => {
+        document.querySelectorAll('.wardrobe-cabinet.is-open').forEach(cab => {
+          cab.classList.remove('is-open');
+          const btn = cab.querySelector('.wardrobe-toggle-btn');
+          const crest = cab.querySelector('.wardrobe-closed-crest');
+          if (btn) btn.textContent = 'Open Doors';
+          if (crest) crest.classList.remove('opacity-0');
+        });
+        showToast('All Showroom Wardrobes Closed');
+      });
+
+      // Changing Room Mode Buttons
+      const singleModeBtn = document.getElementById('mirror-single-mode-btn');
+      const compareModeBtn = document.getElementById('mirror-compare-mode-btn');
+
+      singleModeBtn.addEventListener('click', () => {
+        AppState.mirrorMode = 'single';
+        singleModeBtn.className = 'px-3.5 py-1.5 text-[10px] uppercase tracking-[0.2em] border border-champagne bg-champagne text-obsidian font-medium transition-colors';
+        compareModeBtn.className = 'px-3.5 py-1.5 text-[10px] uppercase tracking-[0.2em] border border-champagne/35 text-ivory hover:border-champagne transition-colors';
+        renderChangingRoom();
+      });
+
+      compareModeBtn.addEventListener('click', () => {
+        AppState.mirrorMode = 'compare';
+        compareModeBtn.className = 'px-3.5 py-1.5 text-[10px] uppercase tracking-[0.2em] border border-champagne bg-champagne text-obsidian font-medium transition-colors';
+        singleModeBtn.className = 'px-3.5 py-1.5 text-[10px] uppercase tracking-[0.2em] border border-champagne/35 text-ivory hover:border-champagne transition-colors';
+        renderChangingRoom();
+      });
+
+      document.getElementById('clear-rack-btn').addEventListener('click', () => {
+        AppState.fittingRack = [];
+        AppState.activeProductId = null;
+        AppState.compareProductIds = [];
+        savePersistedState();
+        updateCountersAndSync();
+        renderChangingRoom();
+        showToast('Changing Room Rail Cleared');
+      });
+
+      document.getElementById('book-fitting-room-looks-btn').addEventListener('click', () => {
+        updateCountersAndSync();
+        activateVintageTelephone();
+      });
+
+      // Product Detail Modal Buttons
+      document.getElementById('close-product-modal-btn').addEventListener('click', closeProductModal);
+      document.getElementById('product-detail-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'product-detail-modal') closeProductModal();
+      });
+
+      document.getElementById('modal-hang-changing-btn').addEventListener('click', () => {
+        if (AppState.modalProduct) {
+          addToFittingRoom(AppState.modalProduct.id, true);
+        }
+      });
+
+      document.getElementById('modal-wishlist-btn').addEventListener('click', () => {
+        if (AppState.modalProduct) {
+          toggleWishlist(AppState.modalProduct.id);
+        }
+      });
+
+      document.getElementById('modal-inquire-btn').addEventListener('click', () => {
+        if (AppState.modalProduct) {
+          addToFittingRoom(AppState.modalProduct.id, false);
+          closeProductModal();
+          activateVintageTelephone();
+        }
+      });
+
+      // Wishlist Drawer Controls
+      document.getElementById('open-wishlist-btn').addEventListener('click', () => {
+        renderWishlistDrawer();
+        const drawer = document.getElementById('wishlist-drawer-overlay');
+        drawer.classList.remove('hidden');
+        drawer.classList.add('flex');
+      });
+
+      document.getElementById('close-wishlist-btn').addEventListener('click', closeWishlistDrawer);
+      document.getElementById('wishlist-drawer-overlay').addEventListener('click', (e) => {
+        if (e.target.id === 'wishlist-drawer-overlay') closeWishlistDrawer();
+      });
+
+      document.getElementById('move-wishlist-to-suite-btn').addEventListener('click', () => {
+        if (AppState.wishlist.length === 0) {
+          showToast('Your Wishlist is Currently Empty');
+          return;
+        }
+        AppState.wishlist.forEach(id => addToFittingRoom(id, false));
+        closeWishlistDrawer();
+        const suite = document.getElementById('changing-room-scene');
+        if (suite) suite.scrollIntoView({ behavior: 'smooth' });
+        showToast('All Wishlist Looks Hung in Changing Room');
+      });
+
+      // Vintage Phone Trigger Button
+      document.getElementById('ring-phone-trigger-btn').addEventListener('click', () => {
+        activateVintageTelephone();
+      });
+    });
+  </script>
+</body>
+</html>
